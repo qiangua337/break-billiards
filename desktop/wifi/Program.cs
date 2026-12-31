@@ -35,13 +35,13 @@ internal sealed class DownloadWindow : Form
     }
     public DownloadWindow(byte[] package){
         apk=package;
-        Text="BREAK 台球 1.8  ·  安卓扫码下载";
+        Text="BREAK 台球 1.9  ·  安卓扫码下载";
         BackColor=ink;ForeColor=Color.White;StartPosition=FormStartPosition.CenterScreen;
         AutoScaleMode=AutoScaleMode.None;FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;
         Font=new Font("Microsoft YaHei UI",14,FontStyle.Regular,GraphicsUnit.Pixel);
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         ClientSize=new Size(444,612);
-        AddText("BREAK   /   台球 1.8",9,29,18,mint,true);
+        AddText("BREAK   /   台球 1.9",9,29,18,mint,true);
         AddText("安卓手机扫码下载",38,37,25,Color.White,true);
         AddText("手机和电脑连接同一 Wi-Fi，用系统相机扫码",78,26,15,Color.LightSteelBlue);
         picture.SetBounds(87,113,270,270);picture.BackColor=Color.White;

@@ -26,4 +26,4 @@ Invoke-WebRequest -Uri 'https://api.nuget.org/v3-flatcontainer/microsoft.web.web
 
 自测使用内存样例，不需要 APK。二维码校验需要 Node.js 依赖 `qrcode`、`jsqr`、`sharp`。如未安装，可按需安装后测试。只编译可省略 `-Verify`。
 
-把自己构建的安卓包复制为 `desktop/out/Wifi/BREAK-1.8-Android.apk`。打开同目录的 `AndroidDownload.exe`，手机连接同一局域网后扫码。该工具通过本地 HTTP 分享单个安装包，关闭窗口或满 30 分钟后停止。
+把自己构建的安卓包复制为 `desktop/out/Wifi/BREAK-1.9-Android.apk`。打开同目录的 `AndroidDownload.exe`，手机连接同一局域网后扫码。该工具通过本地 HTTP 分享单个安装包，关闭窗口或满 30 分钟后停止。

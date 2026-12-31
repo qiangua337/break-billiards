@@ -1,0 +1,59 @@
+/* The expanded solo menu and quick practice actions use the same table. */
+#dialog[data-screen=ai] #content .aiTabs{grid-template-columns:1fr 1fr 1.2fr;gap:6px}
+#dialog[data-screen=ai] #content .aiTabs button{padding-inline:5px;white-space:nowrap}
+#dialog[data-screen=ai] #content .aiTabs #practiceTab{color:#aaffee;border:1px solid #68efbe7d;background:linear-gradient(155deg,#175f68,#116252)}
+#dialog[data-screen=ai] #content .aiTabs #practiceTab:hover{filter:brightness(1.2)}
+@media (max-width:445px){#dialog[data-screen=ai] .aiTabs button{font-size:13px}#dialog[data-screen=ai] .aiTabs small{display:none}}
+body.practicing #reset,body.practicing #session{cursor:pointer}
+html[data-handheld] body.practicing #matchFrame #scoreline #reset span{display:block;color:#ffdea0;font-size:12px;white-space:nowrap}
+html[data-handheld] body.practicing #matchFrame #scoreline #session span{display:block;font-size:11px;white-space:nowrap}
+body.practicing #scoreboard .versus{opacity:.62}
+.lab-win{display:flex;gap:.36em;align-items:center;justify-content:center;font-size:clamp(23px,5vh,32px);font-weight:900;color:#ffe3a4;margin-bottom:14px;text-shadow:0 2px 8px #745328}
+.lab-win svg{width:1.1em;height:1.1em}
+.lab-stats{display:grid;grid-template-columns:repeat(3,1fr);color:#b9cee5;gap:1px;text-align:center;margin-bottom:16px;background:#05172c99;border:1px solid #2f4962;border-radius:15px}
+.lab-stats span{display:grid;font-size:13px;padding:11px 0;gap:1px}
+.lab-stats b{font:italic 800 32px/1.15 Barlow,Arial;color:#75f4d0}
+#dialog[data-screen=labResult] #content .pair{margin:0}
+.lab-links{display:flex;justify-content:space-between;gap:7px;margin-top:9px}
+#dialog[data-screen=labResult] #content .lab-links button{flex:1;font-size:14px;min-height:38px;padding:4px;color:#dbecff}
+html[data-wide-dialog] #dialog[open][data-screen=labResult] .heading{padding:5px 14px;margin:0}
+html[data-wide-dialog] #dialog[data-screen=labResult] #content{padding:5px 16px 13px}
+html[data-wide-dialog] #dialog[data-screen=labResult] .lab-stats span{padding:6px 0}
+html[data-wide-dialog] #dialog[data-screen=labResult] :is(.lab-stats,.lab-win){margin-bottom:8px}
+html[data-short] #dialog[data-screen=labResult] .lab-win{display:none}
+
+#dialog[data-screen=room] #content .inviteActions{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 8px;align-items:center}
+#dialog[data-screen=room] #content .inviteActions button{flex:1;min-width:0;width:auto;margin:0;padding:7px 4px;white-space:nowrap;font-size:14px;display:flex;align-items:center;justify-content:center;gap:4px}
+#dialog[data-screen=room] #content #copyCode{background:#1e4771;color:#cbeaff;border:1px solid #4c77a6}
+#roomPhrase:not([hidden]){user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;width:100%;font:600 14px/1.5 monospace;color:#ffdb89}
+#dialog[data-screen=roomList] .roomHistory{display:grid;gap:7px}
+#dialog[data-screen=roomList] .roomHistory button{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 14px;min-height:62px}
+.roomHistory button>span{display:grid;min-width:0;gap:3px;flex:1}
+.roomHistory strong{font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.roomHistory b{font:italic 800 24px/1.13 Barlow,Arial;color:#ffdb78}
+.roomHistory i{color:#6cf3cd;background:#15756746;border:1px solid #4bfcbd44;padding:4px 6px;font-size:12px;border-radius:6px;font-style:normal}
+#dialog[data-screen=roomList] #content small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dialog[data-screen=departure] #content .pair{margin:10px 0 0}
+#dialog[data-screen=departure] #content p,#dialog[data-screen=roomList] #content .historyTip{font-size:14px;line-height:1.55;margin-bottom:0}
+#dialog[data-screen=departure] #pauseRoom{margin-top:12px}
+#scoreboard .player.away19 .details{color:#ffce95}
+#scoreboard .player.away19 .portrait{opacity:.6}
+html[data-wide-dialog] #dialog[data-screen=room] #content .inviteActions{margin:0}
+html[data-wide-dialog] #dialog[data-screen=room] #content .inviteActions .i{display:none}
+html[data-wide-dialog] #dialog[open]:is([data-screen=departure],[data-screen=roomList]) .heading{padding:5px 14px;margin-bottom:3px}
+html[data-wide-dialog] #dialog[data-screen=roomList] #content{padding:4px 14px 12px}
+html[data-wide-dialog] #dialog[data-screen=roomList] .roomHistory button{min-height:48px;padding:5px 11px}
+html[data-wide-dialog] #dialog[data-screen=roomList] #roomListBack{margin-top:7px;min-height:34px}
+html[data-wide-dialog] #dialog[data-screen=roomList] #content .historyTip{font-size:12px;margin-top:6px}
+html[data-short] #dialog[data-screen=roomList] #content .historyTip{display:none}
+html[data-short] #dialog[data-screen=roomList] .roomHistory button{min-height:42px;padding:3px 10px}
+@media(max-width:400px){#dialog[data-screen=room] #content .inviteActions .i{display:none}#dialog[data-screen=room] #content .inviteActions button{font-size:13px}}
+
+@media (orientation:landscape) and (max-height:350px){
+  html[data-handheld] #dialog[data-screen=ai] #content .aiChoices.level button{flex-direction:row;gap:5px;padding:4px}
+  html[data-handheld] #dialog[data-screen=ai] #content h3{margin:4px 0!important}
+}
+@media (orientation:landscape) and (max-height:300px){
+  html[data-handheld] #dialog[data-screen=ai] #content h3{display:none}
+  html[data-handheld] #dialog[data-screen=ai] #content :is(.aiChoices,.formats){margin-top:6px}
+}

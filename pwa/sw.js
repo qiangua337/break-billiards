@@ -1,6 +1,6 @@
 // All cache entries are explicitly listed, anonymous game assets. No room,
 // invitation, record, download or login route is intercepted or stored here.
-const prefix='break-game-1.8-'
+const prefix='break-game-1.9-'
 const version=prefix+'@VERSION@'
 const publicBytes=/* @PUBLIC_BYTES@ */{}
 const phone='/assets/phone.mjs'
@@ -50,7 +50,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   }catch(err){await caches.delete(version);throw err}
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
-  for(const key of await caches.keys())if((key.startsWith(prefix)||key.startsWith('break-game-1.7-'))&&key!==version)await caches.delete(key)
+  for(const key of await caches.keys())if((key.startsWith(prefix)||key.startsWith('break-game-1.7-')||key.startsWith('break-game-1.8-'))&&key!==version)await caches.delete(key)
   await self.clients.claim()
 })()))
 self.addEventListener('fetch',event=>{

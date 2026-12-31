@@ -86,7 +86,7 @@ export function setupLens(element,base){
     active=true
     clearTimeout(timeout);timeout=0
   }
-  function draw(game,aim,opts,able,power){
+  function draw(game,aim,opts,able,power,held=false){
     if(!active)return
     if(!able||!opts.lens){clear();return}
     const view=tableSight(base)
@@ -98,7 +98,8 @@ export function setupLens(element,base){
     if(rim!==color){rim=color;element.style.setProperty('--rim',color)}
     if(element.hidden)element.hidden=false
     chooseSlot(game,a,view,vertical,r)
-    if(!timeout)timeout=setTimeout(clear,1900)
+    if(held){clearTimeout(timeout);timeout=0}
+    else if(!timeout)timeout=setTimeout(clear,1550)
     const name=game.mode==='snooker'?(['','红','红','红','红','红','红','黄','绿','棕','蓝','粉','黑'][obj?.id]||'')+'球':obj?.id+' 号球'
     const desc=obj?(ok?'首碰 '+name:'错球 · '+name):pocket?'当心白球落袋':'碰库点'
     if(label.textContent!==desc)label.textContent=desc

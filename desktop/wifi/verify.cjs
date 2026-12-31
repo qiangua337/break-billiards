@@ -7,7 +7,7 @@ const sharp = require('sharp')
 ;(async () => {
   const file = path.join(process.argv[2],'test-qr.png')
   const url = fs.readFileSync(path.join(process.argv[2],'test-url.txt'),'ascii')
-  assert.match(url,/^http:\/\/127\.0\.0\.1:\d+\/[a-zA-Z0-9_-]{22}\/BREAK-1\.8-Android\.apk$/)
+  assert.match(url,/^http:\/\/127\.0\.0\.1:\d+\/[a-zA-Z0-9_-]{22}\/BREAK-1\.9-Android\.apk$/)
   const {data,info:{width,height}}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true})
   const actual=jsQR(new Uint8ClampedArray(data),width,height)
   assert.equal(actual?.data,url)

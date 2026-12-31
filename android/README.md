@@ -20,7 +20,7 @@ npm run build:mobile
 
 `-Check` 仅检查地址和输入文件，不下载工具、不生成密钥。默认输入为 `direct18/offline.html` 和 `app/assets/icon512.png`，可通过 `-FallbackHtml` 指定另一份完整离线网页。可以用 `-Url` 显式传入与 `MOBILE_ROOT` 相同的 HTTPS 根地址，不接受路径、账号、查询参数或片段。
 
-默认输出为 `android/build/BREAK-community-1.8.0-debug.apk`。脚本检查签名、对齐、包名、横屏方向、权限和内置网页的哈希，并打印 APK 的 SHA-256。
+默认输出为 `android/build/BREAK-community-1.9.0-debug.apk`。脚本检查签名、对齐、包名、横屏方向、权限和内置网页的哈希，并打印 APK 的 SHA-256。
 
 ## 签名与发布
 
@@ -29,7 +29,7 @@ npm run build:mobile
 正式分发时可只生成已对齐的未签名 APK。此路径不生成也不访问本地测试密钥。
 
 ```powershell
-./android/build.ps1 -Unsigned -VersionName 1.8.0 -VersionCode 7
+./android/build.ps1 -Unsigned -VersionName 1.9.0 -VersionCode 8
 ```
 
-输出为 `android/build/BREAK-community-1.8.0-unsigned.apk`。请在自己的发布环境使用 [apksigner](https://developer.android.com/tools/apksigner) 签名并验证，再分发给用户。发布新版本时沿用自己的发布签名并递增 `VersionCode`。构建目录、工具、下载缓存和本地密钥均已加入本目录的忽略规则。
+输出为 `android/build/BREAK-community-1.9.0-unsigned.apk`。请在自己的发布环境使用 [apksigner](https://developer.android.com/tools/apksigner) 签名并验证，再分发给用户。发布新版本时沿用自己的发布签名并递增 `VersionCode`。构建目录、工具、下载缓存和本地密钥均已加入本目录的忽略规则。

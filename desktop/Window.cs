@@ -21,7 +21,7 @@ internal sealed class TableWindow : Form
     {
         game=server;
         reopen=signal;
-        Text = "BREAK 台球 · 社区版 1.8";
+        Text = "BREAK 台球 · 社区版 1.9";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         BackColor = Color.FromArgb(12,19,28);
         MinimumSize = new Size(740,520);
@@ -151,7 +151,7 @@ internal static class Launcher
                 return null;
             };
             bool first;
-            using(var signal=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\BreakBilliardsCommunity.GameWindow.v18",out first))
+            using(var signal=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\BreakBilliardsCommunity.GameWindow.v19",out first))
             {
                 if (!first){signal.Set();return 0;}
                 SetProcessDPIAware();

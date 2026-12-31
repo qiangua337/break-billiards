@@ -15,6 +15,7 @@ function publicState(s,code){
   return {
     type:'state',code,cloud:true,canShare:false,shareUrl:'',alternate:false,releaseId:'',
     ...fields(s,'seq round rackId bestOf matchNo targetWins matchWinner matchRound wins rematch blockUntil'),
+    away:[s.away?.[0]===true,s.away?.[1]===true],
     players:s.players.map(p=>p&&{name:p.name,online:p.online!==false,look:looks(p.look)}),
     active:null,busy:false,game:game(s.game),
     lastShot:last?{before:game(last.before),input:shotInput(last.input),after:last.after&&game(last.after)}:null

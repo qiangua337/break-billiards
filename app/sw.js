@@ -1,13 +1,14 @@
 // This worker is scoped to the public, anonymous game shell. No game state,
 // invite URL, API call, personalised response or credential is persisted.
 const prefix = 'break-phone-shell-';
-const current = prefix + '1.8.0';
+const current = prefix + '1.9.0';
 const publicAssets = [
   'archivo.woff2','barlow.woff2','mark.svg','icon192.png','icon512.png',
   'crew.webp','hud.webp','lounge.webp','modes.webp','northern.webp',
   'players.webp','resort.webp','skyline.webp'
 ];
 const modules = [
+  'lab19.css','lab19.mjs','rooms19.css','resume19.mjs','invite19.mjs',
   'score18.mjs','score18.css','training.css','cutshot18.mjs','result18.css',
   'arena.css','club.css','hall.css','ledger.css','match.css','phone.css','landscape.css','invite.css','sync.css','puzzles.css',
   'replay.css','responsive.css','wardrobe.css',

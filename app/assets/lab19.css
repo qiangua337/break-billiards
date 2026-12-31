@@ -1,0 +1,94 @@
+#dialog[open][data-screen=practice]{
+  --lab-gap:16px;--lab-pad:22px;
+  width:min(882px,94vw);max-height:96dvh;
+  color:#eff9ff;border-radius:22px;border:1px solid #a2d8ff99;
+  background:radial-gradient(ellipse at 8% 0,#2c5191,#0b2553 72%);
+  box-shadow:inset 0 1px 4px #baddff66,0 14px 54px #010818cd;
+}
+#dialog[data-screen=practice]::backdrop{background:#031332ae;backdrop-filter:blur(6px)}
+#dialog[data-screen=practice] .heading{
+  min-height:54px;padding:7px var(--lab-pad);margin:0;
+  border-bottom:1px solid #8cbdff50;background:linear-gradient(#4988ff40,transparent)
+}
+#dialog[data-screen=practice] #title{font-size:22px;font-weight:850;letter-spacing:.03em;color:#ffedb0;text-shadow:0 2px 4px #051d51}
+#dialog[data-screen=practice] #content{padding:var(--lab-gap) var(--lab-pad) calc(var(--lab-gap) + 6px)}
+#dialog[data-screen=practice] .lab-nav{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:stretch
+}
+#dialog[data-screen=practice] #content button{
+  min-height:43px;color:#d3e6ff;border:1px solid #a1cfff42;
+  border-radius:11px;background:#051c489c;outline-offset:1px;font-size:15px
+}
+#dialog[data-screen=practice] #content button:is(:hover,:focus-visible){filter:brightness(1.15)}
+#dialog[data-screen=practice] .lab-nav i{font:italic 800 20px/1 Barlow,Arial,sans-serif;color:#96b9e8}
+
+#dialog[data-screen=practice] #content [aria-pressed=true]{
+  background:linear-gradient(#2b887f,#14606e);border-color:#59ebcb;
+  box-shadow:inset 0 1px 0 #ffffff38;color:#f6ffff
+}
+#dialog[data-screen=practice] #content [aria-pressed=true] i{color:#a3fff3}
+#dialog[data-screen=practice] .lab-grid{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(235px,1fr);
+  align-items:center;gap:var(--lab-gap);margin-top:var(--lab-gap)
+}
+#dialog[data-screen=practice] .lab-grid canvas{
+  display:block;width:100%;height:auto;aspect-ratio:1116/616;justify-self:center;
+  filter:drop-shadow(0 6px 6px #0007)
+}
+#dialog[data-screen=practice] .lab-side{display:grid;gap:var(--lab-gap)}
+#dialog[data-screen=practice] .lab-title{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#dialog[data-screen=practice] .lab-title strong{font-size:21px;font-weight:750;color:white}
+#dialog[data-screen=practice] .lab-title span{color:#ffdf8e;border:1px solid #e5c78859;border-radius:18px;background:#32254178;padding:5px 10px;white-space:nowrap;font-size:14px;font-weight:700}
+#dialog[data-screen=practice] #content .lab-info p{margin:8px 0 0;color:#dceaff;font-size:16px;line-height:1.58;min-height:3.16em;text-wrap:pretty}
+#dialog[data-screen=practice] .lab-drag{display:flex;align-items:center;gap:6px;color:#99ffe5;font-size:14px}
+#dialog[data-screen=practice] .lab-drag svg{flex:none;width:1.2em;height:1.2em}
+#dialog[data-screen=practice] .lab-actions{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+#dialog[data-screen=practice] #content #lab-start{
+  border-color:#fff2bb;background:linear-gradient(#ffe885,#ffb739 68%,#ffa427);
+  box-shadow:0 3px #854914,inset 0 1px 0 #fff5cb;color:#693202;font-size:17px;font-weight:850
+}
+@media(max-width:680px) and (orientation:portrait){
+  #dialog[open][data-screen=practice]{--lab-gap:12px;--lab-pad:14px}
+  #dialog[data-screen=practice] .lab-grid{grid-template-columns:100%;gap:16px}
+  #dialog[data-screen=practice] .lab-nav{gap:4px}
+  #dialog[data-screen=practice] .lab-nav button{flex-direction:column;gap:2px;padding:6px 0}
+  #dialog[data-screen=practice] .lab-grid canvas{max-width:min(100%,44dvh)}
+  #dialog[data-screen=practice] .lab-nav i{font-size:15px}
+}
+html[data-wide-dialog] body #dialog[open][data-screen=practice]{
+  --lab-gap:clamp(6px,calc(var(--high)*.05 - 6px),16px);
+  --lab-pad:clamp(10px,calc(var(--wide)*.018),18px);
+  width:min(804px,calc(var(--wide) - 20px));max-height:calc(var(--high) - 14px)
+}
+html[data-wide-dialog] body #dialog[data-screen=practice] .heading{padding:2px var(--lab-pad);min-height:40px;margin:0}
+html[data-wide-dialog] #dialog[data-screen=practice] #title{font-size:18px}
+html[data-wide-dialog] body #dialog[data-screen=practice] #content{padding:var(--lab-gap) var(--lab-pad) calc(var(--lab-gap) + 4px)}
+html[data-wide-dialog] #dialog[data-screen=practice] #content button{min-height:clamp(34px,calc(var(--high)*.111),44px)}
+html[data-wide-dialog] #dialog[data-screen=practice] .lab-grid{grid-template-columns:minmax(0,1.3fr) minmax(213px,1fr)}
+html[data-wide-dialog] #dialog[data-screen=practice] .lab-grid canvas{max-width:calc((var(--high) - 124px - 2 * var(--lab-gap))*1.81)}
+html[data-wide-dialog] #dialog[data-screen=practice] .lab-title strong{font-size:17px}
+html[data-wide-dialog] #dialog[data-screen=practice] .lab-title span{font-size:13px;padding:3px 8px}
+html[data-wide-dialog] #dialog[data-screen=practice] #content .lab-info p{font-size:14px;line-height:1.4;min-height:2.8em;margin-top:4px}
+html[data-wide-dialog] #dialog[data-screen=practice] .lab-drag{font-size:13px}
+@media(max-width:560px){
+  #dialog[data-screen=practice] .lab-nav i{display:none}
+}
+@media(min-width:681px) and (max-height:480px) and (hover:hover){
+  #dialog[data-screen=practice]{--lab-gap:10px;--lab-pad:14px}
+  #dialog[data-screen=practice] .lab-grid canvas{max-width:calc((100dvh - 156px)*1.81)}
+}
+
+
+@media(max-width:680px) and (orientation:landscape){
+  html:not([data-wide-dialog]) #dialog[open][data-screen=practice]{
+    --lab-pad:10px;--lab-gap:7px;width:calc(100vw - 16px)
+  }
+  html:not([data-wide-dialog]) #dialog[data-screen=practice] .heading{min-height:38px;padding:2px 10px}
+  html:not([data-wide-dialog]) #dialog[data-screen=practice] #title{font-size:17px}
+  html:not([data-wide-dialog]) #dialog[data-screen=practice] #content button{min-height:34px;font-size:14px}
+  html:not([data-wide-dialog]) #dialog[data-screen=practice] .lab-grid{grid-template-columns:minmax(0,1fr) minmax(192px,1fr)}
+  html:not([data-wide-dialog]) #dialog[data-screen=practice] .lab-title strong{font-size:16px}
+  html:not([data-wide-dialog]) #dialog[data-screen=practice] .lab-title span{font-size:12px;padding:4px 7px}
+  html:not([data-wide-dialog]) #dialog[data-screen=practice] #content .lab-info p{font-size:13px;margin-top:4px;line-height:1.4;min-height:2.8em}
+  html:not([data-wide-dialog]) #dialog[data-screen=practice] .lab-drag{font-size:12px}
+}

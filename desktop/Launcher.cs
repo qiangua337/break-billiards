@@ -15,7 +15,7 @@ using Microsoft.Win32.SafeHandles;
 [assembly: AssemblyTitle("Break 台球 · 社区版")]
 [assembly: AssemblyProduct("Break 台球 · 社区版")]
 [assembly: AssemblyDescription("Break 台球 · 社区版 · 本地游戏与好友联机")]
-[assembly: AssemblyVersion("1.8.0.0")]
+[assembly: AssemblyVersion("1.9.0.0")]
 
 // Keep the private Node process and its optional tunnel in a Windows job.
 // The OS releases the entire owned process tree on close, even after a crash.

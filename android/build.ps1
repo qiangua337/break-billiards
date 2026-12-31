@@ -2,8 +2,8 @@
 [CmdletBinding()]
 param(
   [uri]$Url=$env:MOBILE_ROOT,
-  [ValidateRange(1,2100000000)][int]$VersionCode=7,
-  [ValidatePattern('^[0-9]+(?:[.][0-9]+){1,3}(?:-[a-zA-Z0-9.]+)?$')][string]$VersionName='1.8.0',
+  [ValidateRange(1,2100000000)][int]$VersionCode=8,
+  [ValidatePattern('^[0-9]+(?:[.][0-9]+){1,3}(?:-[a-zA-Z0-9.]+)?$')][string]$VersionName='1.9.0',
   [string]$FallbackHtml=(Join-Path $PSScriptRoot '../direct18/offline.html'),
   [switch]$Unsigned,
   [switch]$Check

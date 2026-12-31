@@ -3,6 +3,9 @@ import {strike,step,radius,pockets} from './shared/physics.mjs'
 import {pocketOptions} from './assets/cutshot18.mjs'
 import {steady,pullPower,wheelTurn,fineTurn,degrees,tapAngle,dragAngle,minimumContact,placementAt,touchedObject} from './assets/handling.mjs'
 import {updateScoreboard} from './assets/score18.mjs'
+import {practiceLayouts,createPractice,showPractice} from './assets/lab19.mjs'
+import {createRoomHistory} from './assets/resume19.mjs'
+import {compactInvite,parseInvite} from './assets/invite19.mjs'
 import {surfaces,cueSkins,newRenderer,W,H,M} from './render.mjs'
 import {trace,drawCue,sprite} from './assets/pieces.mjs'
 import {burst,effects} from './assets/effects.mjs'
@@ -22,6 +25,7 @@ const rotated=()=>document.documentElement.dataset.rotated==='cw'
 const downPosition=e=>rotated()?-e.clientX:e.clientY
 const sideways=e=>rotated()?e.clientY:e.clientX
 const ownerKey=k=>k
+const recentRooms=hosted?createRoomHistory({keyFor:ownerKey}):null
 const book=createLedger('guest')
 let syncLabel='本机保存'
 let savedWrites=Promise.resolve(),cloudMode=false
@@ -63,6 +67,7 @@ let reactionTimer=0,lastReaction=-2000
 const slotKey=ownerKey('break-saved-v12')
 const puzzleKey=ownerKey('break-puzzle-saved'),starsKey=ownerKey('break-puzzle-stars')
 let puzzle=null,questDifficulty='normal',grade=0,comboTime,lookTimer,handZoom
+let drill=null,drillBalls=[],practiceHistory=[]
 const progress={}
 try{
   const prev=JSON.parse(localStorage.getItem(starsKey)||'{}')
@@ -118,23 +123,14 @@ const enterFriends=hosted&&new URLSearchParams(location.search).get('friends')==
 let pairMode=false,pairInvite='',pairFeed=''
 const cloudURL=typeof __MOBILE_ROOT__==='string'?__MOBILE_ROOT__:location.origin
 function inviteParts(value){
-  let v=value.trim()
-  // Mobile share sheets often paste both the invitation text and its URL.
-  // Extract just one link, then still check the entire origin, query and key.
-  const links=v.match(/https:\/\/[^\s，。！？、）】」》]+/gi)
-  if(links?.length===1)v=links[0]
-  if(/^\d{6}$/.test(v))return {code:v,key:''}
-  let u
-  try{u=new URL(v)}catch{return null}
-  if(![cloudURL,...(hosted?[location.origin]:[])].includes(u.origin)||!['/','/index.html'].includes(u.pathname)||u.username||u.password)return null
-  if(!/^\?room=\d{6}$/.test(u.search)||u.hash&&!/^#pair=[a-f0-9]{32}$/.test(u.hash))return null
-  const code=u.searchParams.get('room'),key=new URLSearchParams(u.hash.slice(1)).get('pair')||''
-  return /^\d{6}$/.test(code||'')&&(!key||pairKey(key))?{code,key}:null
+  return parseInvite(value,[cloudURL,...(hosted?[location.origin]:[])])
 }
 function androidCloudGo(dest){
   location.assign('https://appassets.androidplatform.net/open-cloud'+dest)
 }
 function lastRoom(){
+  const recent=recentRooms?.list()[0]
+  if(recent)return recentRooms.resume(recent.code)
   try{
     const prev=JSON.parse(localStorage.getItem(ownerKey('break-last-seat')))
     if(prev?.token&&/^\d{6}$/.test(prev.code)&&Date.now()-prev.seen<86400000&&(!hosted||prev.pair))return prev
@@ -166,7 +162,7 @@ function initialAim(){
   $('#coach').setAttribute('aria-pressed','false')
 }
 function stashLocal(){
-  if(!botEnabled||room||shot||kicking||!aim||homeScreen())return
+  if(drill||!botEnabled||room||shot||kicking||!aim||homeScreen())return
   try{
     const slot=puzzle?puzzleKey:slotKey
     if(g.winner!==null&&seriesOver()){localStorage.removeItem(slot);return}
@@ -237,7 +233,7 @@ function ballIcon(id){
   return ball
 }
 function sinks(){
-  const ids=g.balls.filter(b=>b.pocketed&&b.id).map(b=>b.id)
+  const ids=g.balls.filter(b=>b.pocketed&&b.id&&(!drill||drillBalls.includes(b.id))).map(b=>b.id)
   const channel=$('#returns')
   const live=new Set(ids.map(String))
   for(const item of [...channel.children])if(!live.has(item.dataset.ball))item.remove()
@@ -269,6 +265,8 @@ function toast(msg){
   toastTime=setTimeout(()=>{box.hidden=true},2600)
 }
 function status(i){
+  if(drill&&g.winner===0)return '已清台'
+  if(room?.away?.[i]&&i!==auth?.seat)return '暂离球桌'
   if(room&&i===auth?.seat&&connection==='retrying')return '正在重连'
   if(room&&!room.players[i])return '等待好友'
   if(room&&!room.players[i]?.online)return '已离线'
@@ -313,8 +311,9 @@ function updateTip(){
 }
 function refresh(){
   syncVenue()
+  document.body.classList.toggle('practicing',!!drill)
   document.body.classList.toggle('reversed',barSide()==='右')
-  $('#modeName').textContent=modes[g.mode]
+  $('#modeName').textContent=drill?drill.name:modes[g.mode]
   $('#audio use').setAttribute('href',prefs.silent?'#mute':'#sound')
   $('#audio').title=prefs.silent?'开启音效':'关闭音效'
   const online=!!room
@@ -326,6 +325,7 @@ function refresh(){
   session.title=online?'房间详情':'选择玩法'
   updateNetwork()
   const p=g.mode==='practice'
+  if(drill){session.title='选择练球项目';session.querySelector('span').textContent='换球位'}
   $('#p1 .portrait').classList.toggle('bot',botEnabled)
   $('#quest').hidden=!puzzle||attempts()>0||moving()||!!tipPlan||g.winner!=null
   if(puzzle)$('#quest').textContent=puzzle.goal+(prefs.guide&&puzzle.id==='eight-1'?'长按黑八可选袋练习。':'')
@@ -337,7 +337,8 @@ function refresh(){
     nick.textContent=p?(i?'出杆次数':'进球数'):player(i)+(online&&i===auth?.seat?' (我)':'')
     nick.title=nick.textContent
     tile.querySelector('.score').textContent=p&&i?g.shots:g.scores[i]
-    tile.querySelector('.details').textContent=p&&i?'共 15 颗球':status(i)
+    tile.querySelector('.details').textContent=p&&i?'共 '+drillBalls.length+' 颗球':status(i)
+    tile.classList.toggle('away19',!!online&&room.away?.[i]===true&&i!==auth?.seat)
   }
   $('.versus span').textContent=p?'/':'VS'
   $('#p1 .portrait').hidden=p
@@ -360,10 +361,25 @@ function refresh(){
   live.style.cursor=able?'crosshair':'default'
   updateTip();drawPower();sinks()
   updateScoreboard(g,{seat:auth?.seat??0,ready:isReady(),moving:moving(),online:!!room})
+  if(room?.away?.[1-auth.seat]){
+    const side=$('#p'+(1-auth.seat))
+    side.querySelector('.details').textContent='暂离球桌'
+    side.querySelector('.s18-turn').hidden=true
+  }
+  if(drill){
+    $('#reset').disabled=moving()
+    $('#reset span').textContent=lastShot?'重打':'重置'
+    $('#reset').title=lastShot?'重打上一杆':'恢复初始球位'
+    $('#coach').title='查看练球提示'
+  }else{
+    $('#coach').title='AI 走位提示'
+    $('#reset').title='重新开局'
+  }
   queue();scheduleAI()
 }
 function startLocal(mode,again=false,restart=false){
   if(!choices.includes(mode))return
+  drill=null;practiceHistory=[]
   if(!again)archiveIncomplete(slotKey)
   sessionKey=recordKey()
   puzzle=null
@@ -390,6 +406,13 @@ function finished(){
   pending=false;shot=null;kicking=0;placement=drag=remoteTarget=null
   manual=false;forecast=0;aim.power=myTurn() ? prefs.quick/100 : 0
   aim.spinX=aim.spinY=0;aim.angle=defaultAngle()
+  if(drill){
+    if(lastShot){practiceHistory.push(lastShot);if(practiceHistory.length>24)practiceHistory.shift()}
+    refresh()
+    if(g.winner!==null){sound.play('win');practiceResult()}
+    else notice(g.message+' · 还剩 '+(drillBalls.length-g.scores[0])+' 颗',false,1450)
+    return
+  }
   if(g.winner!==null){
     if(!room)localWins[g.winner]++
     const id=(room?.round||localRound)+'/'+g.shots
@@ -487,7 +510,7 @@ function paint(now){
     if($('#degrees').textContent!==label)$('#degrees').textContent=label
   }
   const bad=renderer.draw(g,options,aim,!!(shot||pending||room?.busy),kick,placement,positionPower(),quickStroke,!!pocketMenu)
-  lens.draw(g,aim,options,canAct()&&(!pull||rolling||finePress)&&!placement&&!dialog.open,positionPower())
+  lens.draw(g,aim,options,canAct()&&(!pull||rolling||finePress)&&!placement&&!dialog.open,positionPower(),!!(drag?.zoom||rolling||finePress))
   $('#foul').hidden=!bad||!canAct()
   if(kicking||shot&&!shot.done||remoteTarget)queue()
 }
@@ -585,7 +608,7 @@ wheel.onpointermove=e=>{
 wheel.onpointercancel=wheel.onlostpointercapture=wheel.onpointerup=e=>{
   if(rolling?.id!==e.pointerId)return
   wheel.classList.remove('adjusting');rolling=null
-  if(pull)queue()
+  queue()
 }
 wheel.onwheel=e=>{
   if(canAct()&&!pull&&!drag&&!rolling){
@@ -599,7 +622,7 @@ window.addEventListener('resize',cancelGesture)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelGesture()})
 for(const [dir,btn] of [[-1,$('#fineLeft')],[1,$('#fineRight')]]){
   let later=0,pointerId=null
-  const stop=()=>{clearTimeout(later);pointerId=null;btn.classList.remove('held');if(finePress?.stop===stop)finePress=null}
+  const stop=()=>{clearTimeout(later);pointerId=null;btn.classList.remove('held');if(finePress?.stop===stop){finePress=null;queue()}}
   const tick=count=>{
     if(!canAct()||drag||rolling||dialog.open||document.hidden)return false
     clearAdvice()
@@ -685,7 +708,7 @@ live.addEventListener('pointerdown',e=>{
     x,y,px,base:aim.angle,tx:-Math.sin(bearing),ty:Math.cos(bearing),
     scale:clamp(600/(px*W),.72,1.18),moved:false,cx:0,cy:0}
   clearTimeout(handZoom)
-  const practiceTarget=botEnabled&&!room&&prefs.guide&&g.shots>0&&touchedObject(g,x,y,px)
+  const practiceTarget=botEnabled&&!room&&prefs.guide&&(drill||g.shots>0)&&touchedObject(g,x,y,px)
   if((prefs.lens||practiceTarget)&&!drag.place)handZoom=setTimeout(()=>{
     if(drag?.id!==e.pointerId||!canAct())return
     if(practiceTarget&&!drag.moved){
@@ -766,6 +789,7 @@ function modalBox(id,title,html){
   dialog.scrollTop=0
 }
 function closeModal(){
+  if(room&&modal==='departure'&&$('#pauseRoom')?.disabled)return
   document.body.classList.remove('invite')
   if(modal==='online'&&!auth&&connection==='connecting'){disconnect();refresh()}
   if(dialog.open)dialog.close()
@@ -785,6 +809,7 @@ function review(item=lastShot,back=null,archived=false){
   const retriable=!archived&&!room&&botEnabled&&g.winner===null&&item.before.turn===0
   const retry=before=>{
     if(!botEnabled||room||g.winner!==null)return
+    if(drill)return undoPractice()
     stopAI();clearAdvice();g=before;shot=inFlight=placement=drag=remoteTarget=null
     lastShot=null;lastMine=null;coached=true;forecast=kicking=0;pending=false
     const {angle,power,spinX=0,spinY=0}=item.input
@@ -890,6 +915,16 @@ function coachMap(timeline){
 }
 async function advise(){
   if(!botEnabled||!canAct()||room||pull||drag||rolling||dialog.open)return
+  if(drill){
+    if(tipPlan){aim=tipPlan.original;manual=tipPlan.wasManual;clearAdvice();refresh();return}
+    if(pocketMenu){clearPocketMenu();queue();return}
+    if(!g.shots&&['combo','break'].includes(drill.id))return notice(drill.tip+' 建议 '+drill.power+'%',false,3400)
+    for(const id of drillBalls){
+      const paths=pocketOptions(g,id)
+      if(paths.length){showPocketMenu(g.balls[id],paths);return}
+    }
+    return notice('试试拖动白球，换一个出杆位置。',false,2600)
+  }
   clearPocketMenu()
   if(tipPlan){aim=tipPlan.original;manual=tipPlan.wasManual;clearAdvice();refresh();return}
   const turn=g,n=g.shots
@@ -1009,6 +1044,7 @@ function revealTable(){
 }
 function showHome(){
   stashLocal()
+  drill=null;practiceHistory=[];document.body.classList.remove('practicing')
   stopAI();botEnabled=false;puzzle=null;lens.clear()
   document.body.classList.remove('invite')
   clearTimeout(aimTimer)
@@ -1197,6 +1233,7 @@ function startChallenge(id,difficulty){
   const next=puzzles.find(x=>x.id===id)
   if(!next||room)return
   if(botEnabled&&!puzzle)stashLocal()
+  drill=null;practiceHistory=[]
   archiveIncomplete(puzzleKey);sessionKey=recordKey()
   stopAI();botEnabled=true;puzzle=next;questDifficulty=difficulty;grade=0
   revealTable();g=makePuzzle(id)
@@ -1211,6 +1248,57 @@ function completePuzzle(){
   updateMedals()
   try{localStorage.setItem(starsKey,JSON.stringify(progress));localStorage.setItem('break-results-v1',JSON.stringify(matches))}catch{}
 }
+function practiceMenu(){
+  if(room||moving()&&!homeScreen())return
+  showPractice({
+    selectedId:drill?.id||prefs.lastDrill,
+    modalBox,closeModal,onStart:startPractice,
+    onBack:()=>drill?(g.winner!==null?practiceResult():closeModal()):chooseAI()
+  })
+}
+function startPractice(id){
+  const item=practiceLayouts.find(d=>d.id===id)
+  if(!item||room)return
+  if(!drill)stashLocal()
+  stopAI();cancelGesture();drill=item;practiceHistory=[];puzzle=null
+  prefs.lastDrill=item.id;save()
+  botEnabled=true;localRound=localBest=1;localWins=[0,0]
+  shot=inFlight=drag=placement=null;kicking=0;pending=false
+  g=createPractice(id)
+  drillBalls=g.balls.filter(b=>b.id&&!b.pocketed).map(b=>b.id)
+  initialAim();aim.angle=defaultAngle();aim.power=drill.power/100
+  revealTable();closeModal();refresh()
+  notice(drill.name+' · 参考力度 '+drill.power+'% · 每杆都能摆白球',false,2850)
+}
+function undoPractice(){
+  if(!drill||moving())return
+  const prior=practiceHistory.pop()
+  if(!prior)return startPractice(drill.id)
+  cancelGesture();clearAdvice();initialAim()
+  g=cloneData(prior.before)
+  aim={angle:prior.input.angle,power:prior.input.power,spinX:prior.input.spinX||0,spinY:prior.input.spinY||0}
+  lastMine=lastShot=practiceHistory.at(-1)||null
+  manual=true
+  closeModal();refresh();notice('已还原杆前球位和角度',false,1350)
+}
+function practiceResult(){
+  if(!drill)return
+  const prior=prefs.practiceBests?.[drill.id]
+  const best=Number.isSafeInteger(prior)&&prior>0?Math.min(prior,g.shots):g.shots
+  prefs.practiceBests={...prefs.practiceBests,[drill.id]:best};save()
+  const next=practiceLayouts[(practiceLayouts.indexOf(drill)+1)%practiceLayouts.length]
+  const cards=[['进球',g.scores[0]],['用杆',g.shots],['最少杆数',best]]
+  modalBox('labResult','自由练球 · '+drill.name,
+    '<div class="lab-finish"><div class="lab-win">'+icon('target')+' 清台完成</div>'+
+    '<div class="lab-stats">'+cards.map(([label,n])=>'<span><b>'+n+'</b>'+label+'</span>').join('')+'</div>'+
+    '<div class="pair"><button id="labAgain">再练一次</button><button class="primary" id="labNext">下一项 · '+next.title+'</button></div>'+
+    '<div class="lab-links"><button id="labReplay">看回放</button><button id="labSelect">换球位</button><button id="labHome">回大厅</button></div></div>')
+  $('#labAgain').onclick=()=>startPractice(drill.id)
+  $('#labNext').onclick=()=>startPractice(next.id)
+  $('#labSelect').onclick=practiceMenu
+  $('#labHome').onclick=showHome
+  $('#labReplay').onclick=()=>review(lastShot,practiceResult)
+}
 function chooseAI(){
   let mode=prefs.mode,difficulty=prefs.difficulty
   modalBox('ai','单机 AI','<div class="aiHero"><b>人机对战</b><small>离线也能玩</small></div><h3>选择玩法</h3><div class="aiChoices">'+choices.map(key=>'<button data-mode="'+key+'"><span class="badge '+key+'">'+(key==='snooker'?'':'<b>'+(key==='nine'?9:8)+'</b>')+'</span>'+modes[key]+'</button>').join('')+'</div><h3>对手难度</h3><div class="aiChoices level">'+Object.entries(tiers).map(([k,v],i)=>'<button data-level="'+k+'">'+v+'<span>'+'★'.repeat(i+1)+'</span></button>').join('')+'</div>'+action('开始对战'))
@@ -1219,7 +1307,8 @@ function chooseAI(){
     for(const b of body.querySelectorAll('[data-level]')){b.classList.toggle('selected',b.dataset.level===difficulty);b.onclick=()=>{difficulty=b.dataset.level;pick()}}
   }
   $('#ok').insertAdjacentHTML('beforebegin',formatOptions(prefs.aiBest));wireFormats()
-  body.insertAdjacentHTML('afterbegin','<div class="aiTabs"><button class="selected" aria-pressed="true">标准对局</button><button id="endgame">残局挑战 <small>★ '+starCount()+'/27</small></button></div>')
+  body.insertAdjacentHTML('afterbegin','<div class="aiTabs"><button class="selected" aria-pressed="true">标准对局</button><button id="practiceTab">自由练球</button><button id="endgame">残局挑战 <small>★ '+starCount()+'/27</small></button></div>')
+  $('#practiceTab').onclick=practiceMenu
   $('#endgame').onclick=()=>puzzleMenu(undefined,difficulty)
   pick()
   $('#ok').onclick=()=>{
@@ -1237,7 +1326,7 @@ function wireFormats(){
   for(const btn of buttons)btn.onclick=()=>{for(const b of buttons){b.classList.toggle('selected',b===btn);b.setAttribute('aria-pressed',String(b===btn))}}
 }
 function pickLength(){return Number(body.querySelector('[data-length].selected')?.dataset.length||1)}
-function selectMode(){if(room)lobby();else if(puzzle)puzzleMenu();else chooseAI()}
+function selectMode(){if(room)lobby();else if(drill)practiceMenu();else if(puzzle)puzzleMenu();else chooseAI()}
 $('#medals').onclick=()=>showHonours(matches,progress,modalBox,closeModal)
 $('#venue').onclick=changeVenue
 $('#friends').onclick=()=>onlineMenu(isQuick||invited)
@@ -1251,6 +1340,8 @@ $('#hSound').onclick=()=>$('#audio').click()
 $('#results').onclick=$('#hallStats').onclick=historyPanel
 $('#profile').onclick=profilePanel
 $('#home').onclick=()=>{
+  if(drill)return showHome()
+  if(room&&pairMode)return departure()
   if(room)return ask('退出房间？','回到大厅将结束双方对局并关闭邀请。','返回大厅',()=>{send({type:'leave'});exitRoom('已返回大厅')})
   if((attempts()||moving())&&g.winner===null)ask('返回大厅？','单机进度会保留在最近一杆停稳的位置。','保存并返回',showHome)
   else showHome()
@@ -1302,6 +1393,7 @@ function spinPanel(){
 }
 function result(){
   if(g.winner===null)return
+  if(drill)return practiceResult()
   const p=g.mode==='practice',wins=room?.wins||localWins
   const complete=seriesOver(), multi=seriesLength()>1
   const label=multi?(complete?'再来一场':'继续下一局'):'再来一局'
@@ -1367,6 +1459,7 @@ $('#dress').onclick=dress
 $('#help').onclick=()=>rules()
 $('#spin').onclick=spinPanel
 $('#reset').onclick=()=>{
+  if(drill)return lastShot?undoPractice():startPractice(drill.id)
   if(puzzle){
     const restart=()=>startChallenge(puzzle.id,questDifficulty)
     if(attempts()&&g.winner===null)return ask('重试本关？','将重置本关球位，已获得的星星会保留。','重试',restart)
@@ -1393,7 +1486,7 @@ function onlineMenu(join=invited||isQuick){
   const options=Object.entries(modes).filter(([m])=>m!=='practice').map(([m,label])=>'<option value="'+m+'" '+(g.mode===m?'selected':'')+'>'+label+'</option>')
   modalBox('online','好友联机',(isQuick||offlineApp?'':'<div class="tabs"><button class="'+(join?'':'selected')+'" id="createTab">创建房间</button><button class="'+(join?'selected':'')+'" id="joinTab">加入房间</button></div>')+
     '<form id="connect"><label class="field">你的昵称<input id="nickname" autocomplete="nickname" maxlength="12" placeholder="'+(join?'玩家 2':'玩家 1')+'"></label>'+
-    (join?'<label class="field">'+(isHost?'邀请链接或房间号':'房间号')+'<input id="code" autocomplete="off" placeholder="'+(isHost?'粘贴好友发来的完整异地链接':'输入 6 位房间号')+'" maxlength="180" required></label>':'<label class="field">对局玩法<select id="onlineMode">'+options+'</select></label>')+
+    (join?'<label class="field">'+(isHost?'邀请链接或房间号':'房间号')+'<input id="code" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="'+(isHost?'粘贴好友发来的完整异地链接':'输入 6 位房间号')+'" maxlength="512" required></label>':'<label class="field">对局玩法<select id="onlineMode">'+options+'</select></label>')+
     (join?'':formatOptions(prefs.roomBest))+'<p class="note">'+(join?(isHost?'异地联机请粘贴完整链接。6 位房间号仅限同一台房主电脑。':'已收到好友邀请，填写昵称即可加入。'):'创建后，把邀请链接或二维码发给好友。'+(isHost?'不在同一网络时，可在房间内开启异地邀请。':''))+'</p><p class="error" id="error" hidden></p>'+action(join?'加入房间':'创建房间')+'</form>')
   if(!join){
     wireFormats()
@@ -1415,18 +1508,18 @@ function onlineMenu(join=invited||isQuick){
     }
     const prev=lastRoom()
     if(prev&&!invited){
-      $('#connect').before(Object.assign(document.createElement('button'),{className:'backToRoom',type:'button',id:'restoreRoom',textContent:'返回上次的房间  '+prev.code+'　›'}))
-      $('#restoreRoom').onclick=()=>{
-        if(connection==='connecting'||connection==='retrying')return
-        auth=prev;$('#restoreRoom').disabled=true;connect(auth)
-      }
+      const rows=recentRooms.list(),last=rows[0]
+      const title=rows.length>1?'最近对局 · '+rows.length+' 间球房':
+        '回到球房  '+prev.code+(last?.opponent?' · '+last.opponent.slice(0,9):'')
+      $('#connect').before(Object.assign(document.createElement('button'),{className:'backToRoom',type:'button',id:'restoreRoom',textContent:title}))
+      $('#restoreRoom').onclick=()=>rows.length>1?roomList(join):returnToRoom(prev)
     }
   }
   if(portable||offlineApp){
     $('#title').textContent='加入好友房间'
     $('#code').parentElement.firstChild.nodeValue='异地邀请链接'
     $('#code').placeholder='粘贴完整的 https 邀请链接'
-    $('#connect .note').textContent=offlineApp?'好友发来链接后，在此粘贴并加入。':'粘贴电脑房主分享的完整异地邀请链接。'
+    $('#connect .note').textContent=offlineApp?'可直接粘贴聊天中的完整链接或 BREAK 口令。':'粘贴电脑房主分享的完整异地邀请链接。'
     if(offlineApp){
       $('#title').textContent='好友联机'
       $('#code').parentElement.firstChild.nodeValue='好友邀请链接'
@@ -1435,6 +1528,11 @@ function onlineMenu(join=invited||isQuick){
     if(offlineApp)cloudEntry($('#connect'))
   }
   if(join&&invited)$('#code').value=linkCode
+  if(join&&(hosted||offlineApp)){
+    $('#code').parentElement.firstChild.nodeValue='邀请链接或口令'
+    $('#code').placeholder='粘贴链接或 BREAK 口令'
+    if(!invited)$('#connect .note').textContent='复制好友发来的整条链接或口令。单独的房号无法入座。'
+  }
   if(!isQuick&&!offlineApp){
     $('#createTab').onclick=()=>{prefs.name=input.value;onlineMenu(false)}
     $('#joinTab').onclick=()=>{prefs.name=input.value;onlineMenu(true)}
@@ -1520,7 +1618,7 @@ function lobby(feedback=''){
   const address=remote||(isHost?(lan.includes(selectedAddress)?selectedAddress:lan[0]):location.origin)
   const allowShare=!pairMode||auth.seat===0&&pairKey(pairInvite)
   const url=address&&allowShare?address+'/?room='+room.code+(pairMode?'#pair='+pairInvite:''):''
-  const note=pairMode?(joined?'好友已就位 · 中断后请用原浏览器返回。':'免登录好友房 · 请发送完整链接，或让好友扫码。仅房号无法加入。'):cloudMode?'请使用完整的好友链接加入。':remote?'异地邀请已开启，链接最长有效 60 分钟。':waitingShare?'正在生成异地链接，请稍候…':isHost&&!address?'未检测到局域网地址，请连接 Wi-Fi 或开启异地邀请。':isQuick||location.protocol==='https:'?'请从邀请链接访问这个房间。':'同一网络可直接扫码。异地好友请先开启异地邀请。'
+  const note=pairMode?(joined?'中断后请回到原浏览器，找回最近对局。':'把链接或口令发给好友，也可以扫码加入。'):cloudMode?'请使用完整的好友链接加入。':remote?'异地邀请已开启，链接最长有效 60 分钟。':waitingShare?'正在生成异地链接，请稍候…':isHost&&!address?'未检测到局域网地址，请连接 Wi-Fi 或开启异地邀请。':isQuick||location.protocol==='https:'?'请从邀请链接访问这个房间。':'同一网络可直接扫码。异地好友请先开启异地邀请。'
   const share=room.canShare
   const html='<div class="center"><small>'+modes[room.game.mode]+' · '+seriesName(room.bestOf)+' · 房间号</small><div class="room-code">'+room.code+'</div>'+
     (joined?'<p id="match"></p><small>第 '+gameNo()+' 局 · 本场胜局 '+room.wins.join(' − ')+'</small><div id="networkInfo"></div>':'<img class="qr" alt="房间邀请二维码" hidden>')+
@@ -1541,7 +1639,7 @@ function lobby(feedback=''){
     if(p){
       paintFace(el.querySelector('i'),look?.portrait??i)
       el.querySelector('strong').textContent=player(i)
-      el.querySelector('small').textContent=p.online?(cueSkins[look?.cue]?.name||'已就位'):'离线 · 保留座位'
+      el.querySelector('small').textContent=room.away?.[i]?'暂离球桌':p.online?(cueSkins[look?.cue]?.name||'已就位'):'离线 · 保留座位'
     }else{
       el.querySelector('i').className='waiting';el.querySelector('i').textContent='+'
       el.querySelector('strong').textContent='等待加入';el.querySelector('small').textContent='好友座位'
@@ -1573,7 +1671,7 @@ function lobby(feedback=''){
   }
   if(url&&!waitingShare){
     $('.shareLink').textContent=url
-    const nativeShare=pairMode&&/BreakAndroid\/1\.8\b/.test(navigator.userAgent)
+    const nativeShare=pairMode&&/BreakAndroid\/1\.(?:8|9)\b/.test(navigator.userAgent)
     if((navigator.share||nativeShare)&&onPhone()&&auth.seat===0){
       $('#copyLink').insertAdjacentHTML('beforebegin',action(icon('people')+'分享给好友','inviteFriend',''))
       $('#inviteFriend').onclick=async()=>{
@@ -1589,20 +1687,35 @@ function lobby(feedback=''){
     const img=$('.qr')
     if(img)toDataURL(url,{width:340,margin:2,color:{dark:'#07151b',light:'#ffffff'}}).then(src=>{img.src=src;img.hidden=false}).catch(()=>{})
     const copy=$('#copyLink')
-    copy.onclick=async()=>{
+    const copyText=async(btn,value,label)=>{
       try{
         if(!navigator.clipboard?.writeText)throw 0
-        await navigator.clipboard.writeText(url)
-        copy.innerHTML=icon('check')+'已复制链接'
+        await navigator.clipboard.writeText(value)
+        btn.innerHTML=icon('check')+'已复制'+label
       }catch{
         const field=document.createElement('textarea')
-        field.style.cssText='position:fixed;left:0;bottom:0;opacity:0';field.value=url;body.append(field)
+        field.style.cssText='position:fixed;left:0;bottom:0;opacity:0';field.value=value;body.append(field)
         field.focus();field.select()
         let ok=false
         try{ok=document.execCommand('copy')}catch{}
         field.remove()
-        copy.textContent=ok?'已复制链接':'长按上方链接进行复制'
+        btn.textContent=ok?'已复制'+label:'长按复制'
+        if(!ok&&label==='口令')$('#roomPhrase').hidden=false
       }
+    }
+    copy.onclick=()=>copyText(copy,url,'链接')
+    if(pairMode&&auth.seat===0&&pairKey(pairInvite)){
+      const phrase=compactInvite(room.code,pairInvite)
+      const actions=document.createElement('div')
+      actions.className='inviteActions'
+      copy.before(actions)
+      if($('#inviteFriend'))actions.append($('#inviteFriend'))
+      actions.append(copy)
+      copy.innerHTML=icon('copy')+'复制链接'
+      const btn=Object.assign(document.createElement('button'),{type:'button',id:'copyCode',textContent:'复制口令',title:'聊天软件打不开链接时，把口令发给好友'})
+      const label=Object.assign(document.createElement('span'),{id:'roomPhrase',textContent:phrase,hidden:true})
+      actions.append(btn,label)
+      btn.onclick=()=>copyText(btn,phrase,'口令')
     }
   }
   if(share)$('#remote').onclick=()=>{
@@ -1621,7 +1734,7 @@ function lobby(feedback=''){
     }
   }
   $('#back').onclick=closeModal
-  $('#leave').onclick=()=>ask('退出房间？','本局会结束，邀请链接也将失效。','退出房间',()=>{send({type:'leave'});exitRoom('已返回大厅')},()=>lobby())
+  $('#leave').onclick=()=>pairMode?departure(true):ask('退出房间？','本局会结束，邀请链接也将失效。','退出房间',()=>{send({type:'leave'});exitRoom('已返回大厅')},()=>lobby())
 }
 function toggleShare(enabled){
   waitingShare=enabled
@@ -1638,12 +1751,63 @@ function disconnect(){
   if(old)old.close()
   connection='idle'
 }
-function exitRoom(msg){
-  if(room&&(!cloudMode||pairMode)&&room.players[1]&&g.winner===null&&g.shots)recordMatch()
+function returnToRoom(previous){
+  if(!previous||auth||connection==='connecting'||connection==='retrying')return
+  closeModal()
+  auth=previous
+  toast('正在恢复球房 '+previous.code)
+  connect(auth)
+}
+function roomList(join){
+  modalBox('roomList','最近对局','<div class="roomHistory"></div><p class="historyTip">显示上次离开时的比分。进入后自动更新，超过 24 小时无操作的房间会失效。</p>'+action('返回','roomListBack',''))
+  $('#roomListBack').onclick=()=>onlineMenu(join)
+  for(const row of recentRooms.list()){
+    const btn=document.createElement('button')
+    btn.dataset.rejoin=row.code
+    const caption=document.createElement('span')
+    const title=document.createElement('strong')
+    title.textContent=row.opponent||'等待好友加入'
+    const meta=document.createElement('small')
+    meta.textContent=(modes[row.mode]||'好友对局')+' · '+row.code+(row.round?' · 第 '+row.round+' 局':'')
+    caption.append(title,meta)
+    const score=document.createElement('b')
+    score.textContent=row.scores?row.scores[row.seat]+' ∶ '+row.scores[1-row.seat]:'返回'
+    btn.append(caption,score,document.createElement('i'))
+    btn.lastElementChild.textContent=row.winner!=null?'已结算':!row.opponent?'待加入':row.turn===row.seat?'你出杆':'对方出杆'
+    btn.onclick=()=>returnToRoom(recentRooms.resume(row.code))
+    $('.roomHistory').append(btn)
+  }
+}
+function departure(fromDetails=false){
+  if(!room||!pairMode)return
+  modalBox('departure','离开球桌','<p>暂离会保留座位。回到「好友对战」可以接着打，房间连续 24 小时无操作后过期。</p>'+
+    action('暂离，回大厅','pauseRoom')+'<div class="pair"><button id="cancel">继续打球</button><button class="danger" id="ok">结束双方对局</button></div>')
+  $('#cancel').onclick=()=>fromDetails?lobby():closeModal()
+  $('#ok').onclick=()=>{send({type:'leave'});exitRoom('已结束双方对局')}
+  const hold=$('#pauseRoom')
+  hold.onclick=async()=>{
+    if(!room||!auth||hold.disabled)return
+    if(kicking||pending||forecast){toast('请等这一杆同步后再暂离');return}
+    const current=auth
+    recentRooms.remember(current,room)
+    hold.textContent='正在保留球位…'
+    hold.disabled=$('#cancel').disabled=$('#ok').disabled=true
+    const ctrl=new AbortController()
+    const timeout=setTimeout(()=>ctrl.abort(),3800)
+    let reply
+    try{reply=await postTable({type:'pause',code:current.code},ctrl.signal)}catch{}finally{clearTimeout(timeout)}
+    if(auth!==current||!room)return
+    if(reply?.error)return exitRoom(reply.error)
+    exitRoom(reply?.state?'已暂离，可从好友对战回来':'已保留本机入口，恢复网络后请重新进入',true)
+  }
+}
+function exitRoom(msg,park=false){
+  if(!park&&room&&(!cloudMode||pairMode)&&room.players[1]&&g.winner===null&&g.shots)recordMatch()
+  if(!park&&auth?.pair)recentRooms?.forget(auth.code)
   cancelGesture();forecast=0;manual=false;disconnect();clearTimeout(aimTimer);clearTimeout(lookTimer)
   try{
     sessionStorage.removeItem(ownerKey('break-seat'))
-    if(auth&&JSON.parse(localStorage.getItem(ownerKey('break-last-seat')))?.code===auth.code&&!msg?.includes('另一窗口'))localStorage.removeItem(ownerKey('break-last-seat'))
+    if(!park&&auth&&JSON.parse(localStorage.getItem(ownerKey('break-last-seat')))?.code===auth.code&&!msg?.includes('另一窗口'))localStorage.removeItem(ownerKey('break-last-seat'))
   }catch{}
   auth=null;room=null;remoteHost='';cloudMode=pairMode=false;pairInvite=pairFeed='';waitingShare=renew=false;pending=false;latency=peerLatency=0
   closeModal()
@@ -1676,6 +1840,7 @@ function acceptState(data){
   const alreadyRolling=!!(shot&&data.active&&(was?.active?.seq===data.active.seq||forecast===data.active.seq))
   room=data
   if(hosted&&auth&&(initial||next||resolved||arrived)){
+    if(pairMode)recentRooms.remember(auth,data)
     try{localStorage.setItem(ownerKey('break-last-seat'),JSON.stringify({...auth,seen:Date.now()}))}catch{}
   }
   if(initial||next)sessionKey=recordKey()
@@ -1709,6 +1874,8 @@ function acceptState(data){
     if(modal==='room')closeModal()
     if(!data.busy&&!g.shots)notice('好友已就位 · '+player(g.turn)+' 开球')
   }
+  if(pairMode&&was&&!!was.away?.[1-auth.seat]!==!!data.away?.[1-auth.seat])
+    notice(data.away?.[1-auth.seat]?'好友暂离球桌 · 座位已保留':'好友已回到球桌',false,2400)
   if(was?.players[1]&&!data.players[1]&&auth.seat===0)lobby('座位已释放。请让好友用新设备重新加入。')
   if(!data.players[1]&&initial)lobby()
   else if(modal==='room'&&!(was?.players[1]&&!data.players[1]))lobby()
@@ -1725,7 +1892,7 @@ function receive(m){
   switch(m.type){
     case 'joined':
       if(!savedGame){stashLocal();savedGame={g,shot,aim}}
-      stopAI();botEnabled=false;puzzle=null;revealTable()
+      stopAI();botEnabled=false;puzzle=null;drill=null;practiceHistory=[];revealTable()
       auth={type:'resume',code:m.code,seat:m.seat,token:m.token,remoteHost,pair:cloudMode&&pairMode}
       if(hosted)forgetLink()
       try{

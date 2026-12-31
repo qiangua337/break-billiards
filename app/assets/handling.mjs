@@ -20,16 +20,23 @@ export function steady(track,x,slop){
   return track.value=x
 }
 
-export function pullPower(track,delta,offAxis,release=false){
+export function pullPower(track,delta,offAxis,release=false,now=performance.now()){
   const mobile=track.touch
   const cancel=mobile&&Math.abs(offAxis)>track.margin-(track.cancelled?14:0)
   track.cancelled=cancel
-  if(cancel){track.value=track.direction=0;return 0}
+  if(cancel||(mobile&&delta<8)){
+    track.value=track.direction=track.lastPower=0
+    track.changedAt=null
+    return 0
+  }
   const distance=clamp(delta,0,track.span)
-  if(release&&mobile&&track.value&&distance>6&&Math.abs(distance-track.value)<=5){
+  const held=track.changedAt!=null&&now-track.changedAt>=65
+  if(mobile&&track.value&&(release||held)&&Math.abs(distance-track.value)<=(release?5:4.5)){
     return track.lastPower
   }
+  const old=track.value
   const raw=steady(track,distance,mobile?4.5:0)/track.span
+  if(old!==track.value)track.changedAt=now
   // More thumb travel at the very bottom end; full strokes stay predictable.
   const force=mobile&&raw<.45?raw*(1-.23*(1-raw/.45)**2):raw
   return track.lastPower=Math.round(force*100)

@@ -67,7 +67,7 @@ public final class GameActivity extends Activity {
         game.setHorizontalScrollBarEnabled(false);
         game.setVerticalScrollBarEnabled(false);
         WebSettings s = game.getSettings();
-        s.setUserAgentString(s.getUserAgentString()+" BreakAndroid/1.8");
+        s.setUserAgentString(s.getUserAgentString()+" BreakAndroid/1.9");
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);

@@ -560,3 +560,23 @@ test('Out-of-order state does not replay its reaction or rewind the table',async
   x.fire({...newer,version:5,reaction:{seat:0,id:'wow'}});
   assert.equal(x.received.filter(m=>m.type==='reaction').length,1);
 });
+
+
+test('Pause and return change the seat indicator without changing the active turn or replaying shots',async t=>{
+  const x=setup(t)
+  await x.open('resume')
+  const state=x.received.at(-1)
+  assert.deepEqual(state.away,[false,false])
+  const paused=packet()
+  paused.version=2
+  paused.state.away=[true,false]
+  x.fire(paused)
+  assert.deepEqual(x.received.at(-1),{...state,away:[true,false]})
+  const resumed=packet()
+  resumed.version=3
+  resumed.state.away=[false,'untrusted',true]
+  x.fire(resumed)
+  x.fire(paused)
+  assert.deepEqual(x.received.at(-1),state)
+  assert.deepEqual(x.received.map(m=>m.type),['joined','state','state','state'])
+})
