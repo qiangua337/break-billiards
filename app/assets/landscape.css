@@ -1,0 +1,252 @@
+/* The playing surface has one layout, independent of the browser's physical axis. */
+html[data-handheld] #matchFrame #shoot.cancelPull :is(#pullText,#value){color:#ffbb95}
+html[data-handheld] #matchFrame #shoot.cancelPull #strength{filter:saturate(.22);opacity:.7}
+#matchFrame{display:contents}
+body.atHome #matchFrame,.angleDisplay,.powerName{display:none}
+html[data-handheld]{
+ --wide:var(--usable-w);--high:var(--usable-h);
+ --strip:clamp(39px,calc(var(--high)*.112),57px);
+ --edgeZone:clamp(57px,calc(var(--wide)*.086),93px);
+ --bedW:min(calc(var(--wide) - 2 * var(--edgeZone)),calc((var(--high) - var(--strip) - 4px)*1.811688));
+ --bedH:calc(var(--bedW)*.551971);
+ --wing:calc((var(--wide) - var(--bedW))*.5);
+ --tapW:min(96px,calc(var(--wing) - 4px));
+ --controls:clamp(32px,calc(var(--wide)*.051),44px);
+}
+html[data-rotated="cw"]{--wide:var(--usable-h);--high:var(--usable-w)}
+html[data-handheld] body:not(.atHome) #matchFrame{
+ display:block;position:absolute;top:var(--phone-top);left:var(--phone-left);
+ width:var(--wide);height:var(--high);transform-origin:0 0;isolation:isolate;
+ --width:var(--bedW);--table:var(--bedH);--scores:var(--strip);--header:0px;--tip:0px;
+}
+html[data-rotated="cw"] body:not(.atHome) #matchFrame{left:calc(100vw - var(--phone-right));transform:rotate(90deg)}
+html[data-handheld] #matchFrame header{position:absolute;inset:0 0 auto;height:var(--strip);padding:0 6px;display:flex;align-items:center;width:100%;gap:3px;pointer-events:none;z-index:10;box-shadow:none;border:none;background:none}
+html[data-handheld] #matchFrame header:after,html[data-handheld] #matchFrame header :is(.brand,.rule,#dress,#audio,#fullscreen,#help,#home span,#mode .i:first-child),html[data-handheld] #matchFrame #hints{display:none}
+html[data-handheld] #matchFrame header button{pointer-events:auto;min-width:var(--controls);height:calc(var(--strip) - 8px);min-height:29px;padding:0;margin:0;font-size:14px;gap:4px}
+html[data-handheld] #matchFrame header #mode{display:flex;padding:0 8px;font-size:12px;min-width:0;max-width:calc(var(--wide)*.17);border-radius:10px}
+html[data-handheld] #matchFrame header nav{margin-left:auto;gap:1px}
+html[data-handheld] #matchFrame header nav button .i{display:block;width:18px;height:18px}
+html[data-handheld] #matchFrame header nav button span{display:none}
+html[data-handheld] #matchFrame header #multi{display:flex;margin-left:3px;box-shadow:inset 0 1px 2px #fff8,0 2px #0a7863;border-radius:10px;height:calc(var(--strip) - 10px)}
+html[data-handheld] #matchFrame main{position:absolute;inset:0;width:100%;height:100%;padding:0;justify-content:start}
+html[data-handheld] #matchFrame #scoreline{position:relative;inset:auto;flex:none;height:var(--strip);width:100%;max-width:none;padding:0;pointer-events:none}
+html[data-handheld] #matchFrame #scoreboard{width:min(54%,calc(var(--wide) - 2 * (4 * var(--controls) + 12px)),600px);gap:clamp(13px,calc(var(--wide)*.018),20px);max-width:none}
+html[data-handheld] #matchFrame .player{height:calc(var(--strip) - 7px);border-radius:9px;gap:clamp(5px,calc(var(--wide)*.009),10px);padding-inline:3px 6px}
+html[data-handheld] #matchFrame .player::before,html[data-handheld] #matchFrame .player::after{clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);border-radius:9px 0 0 9px}
+html[data-handheld] #matchFrame .player .portrait{width:calc(var(--strip) - 13px);border-radius:7px}
+html[data-handheld] #matchFrame .player.active .portrait:before{display:none}
+html[data-handheld] #matchFrame .player .pdata strong{font-size:clamp(13px,calc(var(--strip)*.327),16px)}
+html[data-handheld] #matchFrame .details{font-size:clamp(11px,calc(var(--strip)*.272),14px);gap:4px;height:auto;line-height:1.15;margin-top:1px;color:#dbe4fa}
+html[data-handheld] #matchFrame .active .details{color:var(--color)}
+html[data-handheld] #matchFrame .details:before{width:4px;height:4px;flex:none}
+html[data-handheld] #matchFrame .slots{display:none}
+html[data-handheld] #matchFrame .score{font-size:clamp(26px,calc(var(--strip)*.75),39px);padding:0 3px;min-width:.74em;margin-bottom:1px}
+html[data-handheld] #matchFrame .versus{font-size:clamp(15px,calc(var(--strip)*.4),23px)}
+html[data-handheld] #matchFrame .multiple .versus{gap:1px}
+html[data-handheld] #matchFrame #seriesStatus{font-size:12px}
+html[data-handheld] #matchFrame #scoreline :is(#reset,#session){position:absolute;pointer-events:auto;top:calc(100% + 1px);height:27px!important;min-height:0;width:var(--tapW);padding:0;justify-content:center;gap:3px;color:#acbed4;background:transparent;border:none;box-shadow:none}
+html[data-handheld] #matchFrame #session{left:calc((var(--wing) - var(--tapW))*.5)}
+html[data-handheld] #matchFrame #reset{right:calc((var(--wing) - var(--tapW))*.5)}
+html[data-handheld] #matchFrame #scoreline button .i{width:16px;height:16px}
+html[data-handheld] #matchFrame #scoreline button span{display:none}
+html[data-handheld] #matchFrame #session.online span{display:block;font-size:10px;letter-spacing:-.4px}
+html[data-handheld] #matchFrame #board{width:var(--bedW);height:var(--bedH);position:absolute;left:var(--wing);top:calc(var(--strip) + (var(--high) - var(--strip) - var(--bedH))*.5);--gutter:calc((var(--wing) - var(--tapW))*.5);--drop:var(--tapW)}
+html[data-handheld] #matchFrame .stage{inset:0;width:100%;height:100%;transform:none}
+html[data-handheld] #matchFrame #returns{display:none}
+html[data-handheld] #matchFrame #board :is(#shoot,#shoot:enabled:hover,#shoot:enabled:active,.panel){transform:none;top:max(3px,calc(29px - (var(--high) - var(--strip) - var(--bedH))*.5));bottom:5px;height:auto;max-height:none;gap:5px;width:var(--tapW)}
+html[data-handheld] #matchFrame #board #shoot{left:auto;right:calc(100% + var(--gutter));user-select:none;-webkit-user-select:none;touch-action:none;color:#b7fce6}
+/* The drag surfaces use all the available thumb space, while the cue and
+   wheel keep their proportions. Their widths never enter --bedW. */
+html[data-handheld] #matchFrame #board .panel{left:calc(100% + var(--gutter));right:auto;flex-direction:column;padding:0;gap:4px}
+html[data-handheld] #matchFrame :is(.powerDisplay,.angleDisplay){
+  display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  flex:none;width:100%;max-width:96px;height:clamp(24px,calc(var(--high)*.075),30px);
+  border-radius:10px;line-height:1;font-weight:700;
+  background:linear-gradient(#081727c9,#0d29436b);box-shadow:inset 0 0 0 1px #acc8ff24
+}
+html[data-handheld] #matchFrame .powerDisplay .i{display:none}
+html[data-handheld] #matchFrame :is(.powerName,.angleDisplay span){display:inline;font-size:11px;color:#d0e6f7}
+html[data-handheld] #matchFrame :is(#value,#degrees){
+  font:italic 800 clamp(18px,calc(var(--high)*.058),23px)/1 Barlow,sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:0 1px 2px #051021
+}
+html[data-handheld] #matchFrame #value{font-size:clamp(20px,calc(var(--high)*.065),25px)}
+html[data-handheld] #matchFrame #shoot.pulling .powerDisplay{box-shadow:inset 0 0 0 1px var(--force);background:#071e2f}
+html[data-handheld] #matchFrame #shoot.cancelPull .powerDisplay{box-shadow:inset 0 0 0 1px #ffbb95;background:#341d24}
+html[data-handheld] #matchFrame .pullCase{
+  width:clamp(36px,calc(var(--tapW)*.65),52px);
+  background:linear-gradient(120deg,#bcf2e2 3%,#587f8e 28%,#263e54 55%,#b3c4ce 92%)
+}
+html[data-handheld] #matchFrame #strength{inset:5% 0}
+html[data-handheld] #matchFrame #stick{width:57%}
+html[data-handheld] #matchFrame .ticks{
+  inset:0 9%;border-radius:13px;
+  mask-image:repeating-linear-gradient(to bottom,#000 0 calc(5% - 1px),transparent calc(5% - 1px) 5%);
+  background:linear-gradient(90deg,#08142d66,#fff2 40%,#0002),linear-gradient(#27d4c5,#7dfbb1 52%,#ffcf59 76%,#ff6651)
+}
+/* The three reference marks stay fixed when the thumb covers the slider. */
+html[data-handheld] #matchFrame #strength:before{
+  content:"";position:absolute;inset:0 -5px;pointer-events:none;mask-image:linear-gradient(to right,#000 7px,transparent 7px calc(100% - 7px),#000 calc(100% - 7px));
+  background:linear-gradient(to bottom,transparent calc(25% - 1px),#d6f7fbbd calc(25% - 1px) calc(25% + 1px),transparent calc(25% + 1px) calc(50% - 1px),#f5faff calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px) calc(75% - 1px),#d6f7fbbd calc(75% - 1px) calc(75% + 1px),transparent calc(75% + 1px))
+}
+
+/* Tick at the minimum predicted contact power. Match its position to the
+   actual force, not the pixels travelled by the finger. */
+html[data-handheld] #matchFrame #shoot.pulling #strength:after{
+  content:"";position:absolute;z-index:2;right:-3px;top:calc(var(--contact,0%) - 2px);
+  width:12px;height:4px;border-radius:5px;pointer-events:none;
+  background:#ffd675;box-shadow:0 0 0 1px #513200,0 1px 4px #000a;
+  opacity:clamp(0%,calc(var(--contact,0%) * 100),100%)
+}
+html[data-handheld] #matchFrame #shoot.pulling.tooSoft:not(.cancelPull) #strength:after{width:18px;background:#ffda83;box-shadow:0 0 0 1px #432a08,0 0 5px #ffba47}
+html[data-handheld] #matchFrame #shoot.pulling.tooSoft:not(.cancelPull) :is(#value,#pullText){color:#ffda83}
+html[data-handheld] #matchFrame #shoot.pulling.tooSoft:not(.cancelPull) .powerDisplay{box-shadow:inset 0 0 0 1px #ffd675}
+html[data-handheld] #matchFrame #shoot.cancelPull #strength:after{display:none}
+html[data-handheld] #matchFrame .pullGrip{height:2px;top:calc(var(--amount) - 1px);background:linear-gradient(90deg,var(--force),#fff 40% 60%,var(--force));border-radius:2px;filter:drop-shadow(0 1px 1px #020811)}
+html[data-handheld] #matchFrame .pullGrip:before,html[data-handheld] #matchFrame .pullGrip:after{top:-4px}
+html[data-handheld] #matchFrame #pullText{font-size:12px;font-weight:700;letter-spacing:.01em;white-space:nowrap;width:auto;min-height:0;height:17px;display:flex;align-items:center;justify-content:center;flex-flow:row nowrap;gap:3px}
+html[data-handheld] #matchFrame #shoot:enabled:not(.pulling) #pullText:before{display:block;width:11px;animation:none}
+html[data-handheld] #matchFrame #shoot #pullText:before{display:none}
+html[data-handheld] #matchFrame #spin{min-height:0;display:flex;align-items:center;justify-content:center;width:100%;flex:none;height:clamp(38px,calc(var(--high)*.115),48px);padding:0}
+html[data-handheld] #matchFrame .whiteball{width:clamp(25px,calc(var(--high)*.083),38px);box-shadow:0 0 0 2px #0d1524,0 0 0 4px #91a2bc,0 0 9px 5px #0b0c2c99}
+html[data-handheld] #matchFrame #spin .spinText{display:none}
+html[data-handheld] #matchFrame .fineTune{order:1;width:100%;max-height:unset;flex:1 1 0;min-height:0;gap:4px;justify-content:space-between}
+html[data-handheld] #matchFrame #wheel{border-radius:0;flex:1 1 0;width:100%;min-height:30px;background:none;box-shadow:none;--wheelWidth:min(calc(var(--tapW) - 8px),50px)}
+html[data-handheld] #matchFrame #wheel:before{
+  inset:0 calc((100% - var(--wheelWidth))*.5);border-radius:24px;border:2px solid #8dabc0;
+  background:linear-gradient(90deg,#2b405b,#6e91ad 9%,#c6e2f5 34%,#a0c5dd 54%,#7c9bb5 74%,#314259);
+  box-shadow:inset 0 14px 18px #041433b3,inset 0 -14px 18px #02122fbb,0 1px 5px #000b
+}
+html[data-handheld] #matchFrame #wheel:after{left:calc((100% - var(--wheelWidth))*.5);width:var(--wheelWidth);top:calc(50% - 1px);background:#ffd974;box-shadow:0 1px 2px #35240dc9}
+html[data-handheld] #matchFrame #wheel.adjusting:before{border-color:#ffe398}
+html[data-handheld] #matchFrame .ribs{
+  inset:4px calc((100% - var(--wheelWidth))*.5 + 5px);
+  background-image:repeating-linear-gradient(0deg,#263f54ce 0 1.5px,#e9fbffbd 1.5px 2.5px,transparent 2.5px 8px);
+  mask-image:linear-gradient(90deg,#000 32%,transparent 32% 68%,#000 68%)
+}
+html[data-handheld] #matchFrame .fineTune:after{top:50%;left:max(0px,calc(50% - 31px));transform:translateY(-50%);border:6px solid transparent;border-left:10px solid #ffda73}
+html[data-handheld] #matchFrame .fineLabel{display:none}
+html[data-handheld] #matchFrame :is(#fineLeft,#fineRight){
+  flex:none;height:clamp(37px,calc(var(--high)*.12),46px);width:min(100%,76px);
+  background:linear-gradient(173deg,#406585,#1b3757 85%);border:1px solid #89c9fa6b;
+  border-radius:13px;color:#f3faff;transform:none;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent
+}
+html[data-handheld] #matchFrame :is(#fineLeft,#fineRight) .i{width:22px;height:22px;stroke-width:2.4}
+html[data-handheld] #matchFrame :is(#fineLeft,#fineRight):enabled:active{
+  background:linear-gradient(#9b7540,#70502d);border-color:#ffdf94;color:#fff6d6;box-shadow:inset 0 2px 5px #34140588
+}
+html[data-handheld] #matchFrame #degrees{font-size:clamp(18px,calc(var(--high)*.056),20px);color:#ffdd8b}
+html[data-handheld] #matchFrame .panel:has(:is(#wheel.adjusting,.fine:active)) .angleDisplay{box-shadow:inset 0 0 0 1px #ffdf94;background:#142232}
+html[data-handheld] #matchFrame .panel:has(#wheel.locked) .angleDisplay{opacity:.64}
+@supports(container-type:inline-size){
+ html[data-handheld] #matchFrame :is(.panel,#shoot){container-type:inline-size}
+ @container (max-width:95px){
+  html[data-handheld] #matchFrame .angleDisplay span{display:none}
+ }
+ @container (max-width:90px){
+  html[data-handheld] #matchFrame .powerDisplay .powerName{display:none}
+ }
+ @container (max-width:78px){
+  html[data-handheld] #matchFrame #degrees{font-size:19px}
+ }
+ @container (max-width:64px){
+  html[data-handheld] #matchFrame #degrees{font-size:clamp(15px,calc(var(--tapW)*.279),18px)}
+  html[data-handheld] #matchFrame #value{font-size:20px}
+  html[data-handheld] #matchFrame #shoot:enabled:not(.pulling) #pullText:before{display:none}
+ }
+}
+html[data-handheld][data-short] #matchFrame #board .panel{gap:2px}
+html[data-handheld][data-short] #matchFrame .fineTune{gap:2px}
+html[data-handheld][data-short] #matchFrame #wheel:before{box-shadow:inset 0 7px 11px #071432ae,inset 0 -7px 11px #071432ae}
+/* Landscape browser bars can reduce the height to 250-300 CSS pixels.
+   On wide rails give that row back to the wheel by pairing spin and angle. */
+@container (min-width:94px){
+ html[data-handheld][data-short] #matchFrame #board .panel #spin{width:39px;align-self:flex-start;height:38px}
+ html[data-handheld][data-short] #matchFrame #board .panel .angleDisplay{position:absolute;top:7px;right:0;width:55px;height:24px}
+ html[data-handheld][data-short] #matchFrame #degrees{font-size:16px}
+ html[data-handheld][data-short] #matchFrame .angleDisplay span{display:none}
+}
+@supports not (container-type:inline-size){
+ html[data-handheld] #matchFrame :is(.angleDisplay span,.powerDisplay .powerName){display:none}
+ html[data-handheld] #matchFrame #degrees{font-size:min(20px,calc(var(--tapW)*.28))}
+ html[data-handheld] #matchFrame #value{font-size:min(25px,calc(var(--tapW)*.38))}
+ html[data-handheld] #matchFrame #shoot:enabled:not(.pulling) #pullText:before{display:none}
+}
+
+html[data-handheld] #matchFrame #loupe{--lensSize:min(calc(var(--bedH)*.34),130px)}
+html[data-handheld] #matchFrame #notice,html[data-handheld] #matchFrame #foul,html[data-handheld] #matchFrame #quest{font-size:11px;padding:5px 12px;max-width:78%;pointer-events:none}
+html[data-handheld] #matchFrame #notice{top:13%}
+html[data-handheld] #matchFrame #quest{top:13%}
+html[data-handheld] #matchFrame #cueAdvice{left:34%;white-space:normal;font-size:11px;padding:4px 10px;max-width:65%}
+html[data-handheld] #matchFrame #runToast{font-size:16px;padding:4px 15px}
+html[data-handheld] #matchFrame #reaction{font-size:12px;top:7%;padding:6px 9px}
+html[data-handheld] #dialog .setup,html[data-handheld] #dialog .slideLabel:has(#quickPower){display:none}
+html[data-handheld][data-compact] #matchFrame #scoreboard{width:min(55%,calc(var(--wide) - 276px))}
+html[data-handheld][data-compact] #matchFrame header #mode{font-size:10px;padding:0 4px}
+html[data-handheld][data-compact] #matchFrame .player{gap:4px;padding-inline:2px 4px}
+html[data-handheld][data-compact] #matchFrame header #mode .chevron{display:none}
+html[data-handheld][data-compact] #matchFrame .score{font-size:26px}
+html[data-handheld][data-compact] #matchFrame .details{font-size:10.5px}
+html[data-handheld][data-compact] #matchFrame .angleDisplay span{display:none}
+html[data-handheld][data-short] #matchFrame .player .portrait{width:23px}
+html[data-handheld][data-short] #matchFrame .powerName{display:none}
+html[data-handheld][data-short] #matchFrame #scoreline :is(#reset,#session){top:calc(100% - 3px);height:25px!important}
+html[data-rotated="cw"] body:not(.atHome) #dialog[open]{
+  --dialog-wide:calc(var(--phone-h) - var(--dt) - var(--db));
+  position:fixed;inset:calc(var(--dt) + var(--dialog-wide)*.5) auto auto calc(var(--phone-left) + var(--high)*.5);margin:0;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center;
+  max-width:calc(var(--dialog-wide) - 20px);max-height:calc(var(--high) - 12px);width:min(452px,calc(var(--dialog-wide) - 20px));
+}
+html[data-rotated="cw"] body:not(.atHome) #dialog[open]:is([data-screen="dress"],[data-screen="puzzles"],[data-screen="replay"]){width:min(540px,calc(var(--wide) - 20px))}
+html[data-rotated="cw"] body:not(.atHome) #dialog .heading{padding-block:8px;margin-bottom:4px}
+html[data-rotated="cw"] body:not(.atHome) #dialog #content{padding-block:4px 14px}
+html[data-rotated="cw"] #toast{bottom:auto;left:16%;top:50%;transform:translate(-50%,-50%) rotate(90deg);max-width:70dvh}
+html[data-rotated="cw"] body:not(.atHome) #dialog[open][data-screen=replay]{--rp-head:37px;--rp-row:clamp(24px,calc(var(--high)*.085),35px);--rp-pad:8px;width:min(calc(var(--wide) - 20px),calc(var(--high)*1.88));max-width:none}
+html[data-rotated="cw"] #dialog[open][data-screen=replay] .rp-box{display:grid;grid-template-columns:minmax(0,1fr) 30%;font-size:12px}
+html[data-rotated="cw"] #dialog[open][data-screen=replay] .rp-summary{display:flex;flex-direction:column;padding:0 8px 9px}
+html[data-rotated="cw"] #dialog[open][data-screen=replay] .rp-table{width:min(100%,calc((var(--high) - 139px)*1.81169))}
+html[data-rotated="cw"] #dialog[open][data-screen=replay] .rp-movie{gap:2px}
+html[data-rotated="cw"] #dialog[open][data-screen=replay] .rp-verdict{padding:.3em 0}
+html[data-rotated="cw"] #dialog[open][data-screen=replay] #content .rp-done{min-height:30px}
+html[data-rotated="cw"] #dialog[open][data-screen=replay] #content .rp-controls{--btn:30px}
+html[data-rotated="cw"] #dialog .rp-person{min-height:22px}
+html[data-rotated="cw"] body:not(.atHome) #dialog[open][data-screen=result]{width:min(520px,calc(var(--wide) - 20px))}
+html[data-rotated="cw"] #dialog[data-screen=result] .podium{float:left;width:38%;padding:43px 0 14px;transform:scale(.74)}
+html[data-rotated="cw"] #dialog[data-screen=result] #content h2{font-size:18px;padding-top:11px}
+html[data-rotated="cw"] #dialog[data-screen=result] .result{font-size:37px}
+html[data-rotated="cw"] #dialog[data-screen=result] .scoreGrid{clear:both;grid-template-columns:1fr 1fr;gap:2px 11px}
+html[data-rotated="cw"] #dialog[data-screen=result] .scoreGrid>div{padding:1px 0;border:0}
+html[data-rotated="cw"] #dialog[data-screen=result] .action{width:49%;margin-top:5px}
+html[data-rotated="cw"] #dialog[data-screen=result] #more{margin-left:2%}
+html[data-rotated="cw"] #dialog[data-screen=result] #content .recap{margin-top:5px}
+@media(orientation:landscape) and (max-height:397px){
+  html[data-handheld] #dialog[data-screen=result] .action{min-height:36px;margin-top:8px}
+  html[data-handheld] #dialog[data-screen=result] .podium{padding:30px 0 10px}
+  html[data-handheld] #dialog[data-screen=result] #content .recap{margin-top:4px}
+  html[data-handheld] #dialog[data-screen=result] .scoreGrid{margin-top:6px!important}
+}
+/* Keep controls visible without scrolling while browser bars reduce height. */
+html[data-wide-dialog] body #dialog[open]:is([data-screen=spin],[data-screen=settings]) .heading{padding:6px 17px;margin-bottom:0}
+html[data-wide-dialog] body #dialog[open][data-screen=spin]{width:min(520px,calc(var(--wide) - 20px))}
+html[data-wide-dialog] body #dialog[open][data-screen=spin] #content{
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto 1fr;align-items:center;
+  padding:10px 24px 20px;gap:8px 24px
+}
+html[data-wide-dialog] #dialog[data-screen=spin] .center{display:contents}
+html[data-wide-dialog] #dialog[data-screen=spin] #spin-pad{grid-area:1/1/4/2;width:clamp(118px,calc(var(--high) - 106px),186px);margin:0}
+html[data-wide-dialog] #dialog[data-screen=spin] small{align-self:end;text-align:center;line-height:1.6;font-size:13px;color:#d2e1f1}
+html[data-wide-dialog] #dialog #spin-label{text-align:center;font-size:18px}
+html[data-wide-dialog] #dialog[data-screen=spin] .pair{align-self:start;margin:0}
+html[data-wide-dialog] body #dialog[open][data-screen=settings]{width:min(616px,calc(var(--wide) - 20px))}
+html[data-wide-dialog] body #dialog[open][data-screen=settings] #content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(184px,1fr);gap:6px 15px;padding:6px 16px 14px}
+html[data-wide-dialog] #dialog #content .flags{grid-area:1/1/5/2;gap:4px 8px;margin:0;padding:6px 10px}
+html[data-wide-dialog] #dialog #content .flags label{min-height:36px;font-size:13px;gap:6px}
+html[data-wide-dialog] #dialog[data-screen=settings] #content>:is(.slideLabel,.pair,#dressing,.action){grid-column:2;margin:0}
+html[data-wide-dialog] #dialog[data-screen=settings] #content .slideLabel{row-gap:0}
+html[data-wide-dialog] #dialog[data-screen=settings] #content #precision{width:100%;height:26px;margin:0}
+html[data-wide-dialog] #dialog[data-screen=settings] #content :is(.pair button,#dressing,.action){min-height:38px;font-size:14px}
+
+
+/* With two complete columns, the final switch can share the fourth row. */
+#dialog[data-screen=settings] #content .flags label:last-child{grid-column:auto}
+html[data-wide-dialog] #dialog[data-screen=settings] #content .flags{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html[data-handheld][data-compact] #dialog[data-screen=settings] #content .flags label{font-size:12px}

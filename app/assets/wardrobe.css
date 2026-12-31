@@ -1,0 +1,205 @@
+#dialog[data-screen=dress] {
+  --wd-head:clamp(56px,8.8dvh,74px);
+  --wd-pad:clamp(12px,2vw,23px);
+  --wd-gap:clamp(7px,1.15dvh,11px);
+  --wd-pane:clamp(260px,min(36vw,62dvh),365px);
+  --wd-gold:#ffe589;
+  width:min(964px,calc(96vw - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-width:calc(100vw - 12px);max-height:95dvh;
+  border:2px solid #a6d9ffbe;border-radius:22px;
+  color:#f5fbff;
+  background:radial-gradient(ellipse at 33% -35%,#4dafff80,transparent 61%),
+    linear-gradient(145deg,#244e93f7,#15336efc 61%,#0c2358fa);
+  box-shadow:0 0 0 3px #0f2961,0 23px 68px #020b2eb8,inset 0 0 25px #70abff42;
+  backdrop-filter:blur(20px);
+}
+#dialog[data-screen=dress]::backdrop {background:#00103499;backdrop-filter:blur(6px)}
+#dialog[data-screen=dress] .heading {height:var(--wd-head);padding:0 var(--wd-pad);margin:0;border-bottom:1px solid #9ac4ff3b}
+#dialog[data-screen=dress] #title {display:flex;gap:8px;align-items:center;font-size:clamp(17px,2.3vw,23px);white-space:nowrap;font-weight:850;text-shadow:0 2px 1px #081d56}
+#dialog[data-screen=dress] #title::before {content:"";width:1.95em;aspect-ratio:1;background:url(hud.webp) 0 100%/400% 200%;filter:drop-shadow(0 3px 3px #050f41aa)}
+#dialog[data-screen=dress] #dismiss {background:#0e296777;border:1px solid #acd6fe5e;color:white;width:35px;height:35px}
+#dialog[data-screen=dress] #dismiss:hover {background:#528ad7}
+#dialog[data-screen=dress] #content {padding:calc(var(--wd-pad) * .85) var(--wd-pad) var(--wd-pad)}
+#dialog[data-screen=dress] #content button {min-height:0;outline-offset:1px;min-width:0;color:#eff7ff}
+#dialog[data-screen=dress] #content button:focus-visible {outline-color:#ffeaaa}
+#dialog[data-screen=dress] .wd-tabs {
+  position:absolute;left:26%;right:17%;top:0;height:var(--wd-head);
+  display:flex;align-items:stretch;justify-content:center;gap:2px;
+}
+#dialog[data-screen=dress] #content .wd-tabs button {
+  flex:1;border:0;border-radius:0;position:relative;gap:.48em;
+  background:transparent;color:#c2dcff;font-size:clamp(14px,1.68vw,17px);
+}
+#dialog[data-screen=dress] #content .wd-tabs button:hover {color:#fff}
+#dialog[data-screen=dress] #content .wd-tabs button[aria-selected=true] {
+  background:linear-gradient(#45cbff00,#4ecaff38);color:#ffec9f;
+  text-shadow:0 2px 3px #0f2b5c;font-weight:800;
+}
+#dialog[data-screen=dress] .wd-tabs button[aria-selected=true]::after {
+  content:"";position:absolute;inset:auto 5% 1px;height:3px;
+  background:linear-gradient(90deg,#ffb33d00,#ffcf45 12%,#fffcc3 50%,#ffcf45 88%,#ffb33d00);
+  filter:drop-shadow(0 0 4px #ffce4775)
+}
+#dialog[data-screen=dress] .wd-panes {display:grid;grid-template-columns:1.31fr 1fr;gap:calc(var(--wd-pad)*.75);height:var(--wd-pane)}
+#dialog[data-screen=dress] .wd-show {
+  display:flex;flex-direction:column;overflow:hidden;min-height:0;
+  background:linear-gradient(135deg,#091e4e,#0b1c49);border:1px solid #78bdff7a;
+  border-radius:16px;box-shadow:0 2px 5px #02093152,inset 0 3px 9px #06103799;
+}
+#dialog[data-screen=dress] .wd-stage {
+  container-type:size;flex:1;min-height:0;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 50%,#2569ab98,transparent 77%),
+    repeating-linear-gradient(126deg,transparent 0 7px,#92beff07 7px 8px),#0b2052;
+}
+#dialog[data-screen=dress] .wd-frame {
+  position:absolute;width:min(94%,165cqh);aspect-ratio:1116/616;left:50%;top:50%;
+  transform:translate(-50%,-50%);filter:drop-shadow(0 8px 8px #020720bf);
+}
+#dialog[data-screen=dress] .wd-frame canvas {position:absolute;inset:0;width:100%;height:100%}
+#dialog[data-screen=dress] .wd-caption {
+  display:flex;align-items:center;gap:11px;height:clamp(43px,6.8dvh,58px);
+  padding:0 5%;border-top:1px solid #7aaafa59;
+  background:linear-gradient(100deg,#224889,#102358);font-size:clamp(15px,2vw,19px)
+}
+#dialog[data-screen=dress] .wd-caption strong {font-weight:800;text-shadow:0 1px 3px #09174d}
+#dialog[data-screen=dress] .wd-caption span {display:flex;align-items:center;gap:3px;font-size:.7em;color:#9ef4ff}
+#dialog[data-screen=dress] .wd-caption span .i {stroke-width:3}
+#dialog[data-screen=dress] .wd-stick,
+#dialog[data-screen=dress] .wd-effects,
+#dialog[data-screen=dress] #content .wd-replay {display:none}
+#dialog[data-screen=dress] [data-view=cue] .wd-game,
+#dialog[data-screen=dress] [data-view=effect] .wd-game {display:none}
+#dialog[data-screen=dress] [data-view=cue] .wd-frame {width:130%;opacity:.33;transform:translate(-50%,-50%) rotate(-17deg);filter:blur(2px)}
+#dialog[data-screen=dress] [data-view=cue] .wd-stick {
+  display:block;position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 42%,transparent 9%,#0313379c 79%),
+    linear-gradient(162deg,#0000 30%,color-mix(in srgb,var(--accent) 26%,transparent) 48%,#0000 64%);
+}
+#dialog[data-screen=dress] .wd-product {
+  width:98%;height:14%;position:absolute;left:1%;top:36%;transform:rotate(-17deg);
+  filter:drop-shadow(0 8px 4px #02081fcf) drop-shadow(0 0 1px #fff8)
+}
+#dialog[data-screen=dress] .wd-detail {
+  position:absolute;right:6%;bottom:8%;width:50%;height:17%;overflow:hidden;
+  border:1px solid #daeaff6e;border-radius:9px;background:linear-gradient(#08132ca8,#5485d45c);box-shadow:inset 0 2px 4px #07173988;
+}
+#dialog[data-screen=dress] .wd-detail canvas {width:100%;height:100%;filter:drop-shadow(0 2px 2px #0007)}
+#dialog[data-screen=dress] [data-view=effect] .wd-frame {left:-130%;top:calc(42% - 16.8cqw);width:360%;transform:none;filter:drop-shadow(0 -10px 10px #01113788)}
+#dialog[data-screen=dress] [data-view=effect] .wd-effects,
+#dialog[data-screen=dress] .wd-burst {display:block;position:absolute;inset:0;pointer-events:none}
+#dialog[data-screen=dress] .wd-black {
+  display:grid;place-items:center;position:absolute;opacity:0;
+  width:6.78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(ellipse 32% 22% at 33% 22%,#fff9,transparent),radial-gradient(circle at 35% 27%,#384459,#03030c 64%,#21222a);
+  box-shadow:0 3px 4px #020613a6;
+}
+#dialog[data-screen=dress] .wd-black::before {
+  content:"8";border-radius:50%;width:53%;aspect-ratio:1;background:#fcfcff;
+  display:grid;place-items:center;font:2.65cqw/1 Archivo,Arial,sans-serif;color:#02051a;
+}
+#dialog[data-screen=dress] #content [data-view=effect] .wd-replay {
+  display:flex;margin-left:auto;padding:.53em .9em;gap:.4em;font-size:.72em;
+  border-radius:9px;border:1px solid #92c4ff7a;background:#5c9bff30;color:#f1f8ff;
+}
+#dialog[data-screen=dress] #wd-list {
+  display:grid;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:1fr;gap:var(--wd-gap);
+}
+#dialog[data-screen=dress] #content .wd-item {
+  position:relative;isolation:isolate;min-height:0;overflow:hidden;
+  font-size:clamp(12px,1.55vw,15px);gap:8%;padding:0 6%;
+  background:linear-gradient(145deg,#4365aaad,#1d4381b5 70%,#1b3873);
+  border:1px solid #98c4ff63;border-radius:13px;box-shadow:0 2px 3px #08194259,inset 0 1px 3px #ccecff22;
+}
+#dialog[data-screen=dress] #content .wd-item:hover {border-color:#b7e3ff;background:linear-gradient(135deg,#4075bd,#204892)}
+#dialog[data-screen=dress] #content .wd-item[aria-pressed=true] {
+  border-color:#fff5b9;
+  background:linear-gradient(125deg,#385d94,#254a8e 50%,#1d3973);
+  color:#fff1a3;box-shadow:inset 0 0 0 1px #ffcb55,inset 0 0 15px #ffcf4542,0 0 9px #ffca4c35;
+}
+#dialog[data-screen=dress] .wd-mark {
+  display:none;position:absolute;right:0;top:0;
+  padding:2px 3px 3px 5px;border-bottom-left-radius:10px;
+  background:linear-gradient(#ffef89,#ffc03f);color:#643507;
+}
+#dialog[data-screen=dress] [aria-pressed=true] .wd-mark {display:flex}
+#dialog[data-screen=dress] .wd-mark .i {width:1em;height:1em;stroke-width:3.1}
+#dialog[data-screen=dress] .wd-name {min-width:4.1em;text-align:left;text-shadow:0 1px 2px #071944a1}
+#dialog[data-screen=dress] .wd-mini {
+  width:45%;aspect-ratio:1.812;position:relative;border-radius:6%/11%;
+  background:linear-gradient(130deg,#ffe798,#ac753a 12%,var(--wood) 12% 43%,var(--shine) 49%,var(--wood) 57% 88%,#ffdf93 88%,#ae753a);
+  box-shadow:0 1px 0 1px #070f27d9,0 4px 5px #020b276c,inset 0 1px 1px #fae6c17e;
+}
+#dialog[data-screen=dress] .wd-mini::before {
+  content:"";position:absolute;inset:8.7% 4.8%;
+  background:linear-gradient(90deg,transparent 24%,#fff3 24.5% 25.5%,transparent 26%),
+    radial-gradient(ellipse at center,var(--felt) 12%,var(--rim) 90%);
+  box-shadow:inset 0 0 4px var(--shade),0 0 0 1px var(--shade);
+}
+#dialog[data-screen=dress] .wd-mini[data-material=galaxy]::before {background:radial-gradient(ellipse at 36% 29%,#8473cd,#313993 44%,#11183e)}
+#dialog[data-screen=dress] .wd-mini[data-material=aurora]::before {background:linear-gradient(147deg,#163da0,#36c4c8,#144b91)}
+#dialog[data-screen=dress] .wd-mini::after {
+  content:"";position:absolute;inset:0;
+  --hole:#070b11 76%,#fed48f80 84%,transparent 100%;
+  background:radial-gradient(ellipse 4% 7% at 5% 9%,var(--hole)),radial-gradient(ellipse 4% 7% at 50% 9%,var(--hole)),
+    radial-gradient(ellipse 4% 7% at 95% 9%,var(--hole)),radial-gradient(ellipse 4% 7% at 5% 91%,var(--hole)),
+    radial-gradient(ellipse 4% 7% at 50% 91%,var(--hole)),radial-gradient(ellipse 4% 7% at 95% 91%,var(--hole));
+}
+#dialog[data-screen=dress] #content [data-view=cue] .wd-item {flex-direction:column;gap:8%;padding:0}
+#dialog[data-screen=dress] [data-view=cue] .wd-name {min-width:0;font-size:.97em}
+#dialog[data-screen=dress] .wd-item canvas {width:83%;height:27%;transform:rotate(-5deg);filter:drop-shadow(0 3px 2px #070f3f80)}
+#dialog[data-screen=dress] .wd-fx-icon {display:grid;place-items:center;width:31%;aspect-ratio:1;color:var(--tint);background:radial-gradient(#020e35bb,#0000 70%)}
+#dialog[data-screen=dress] .wd-fx-icon .i {width:81%;height:81%;filter:drop-shadow(0 0 6px currentColor)}
+#dialog[data-screen=dress] .wd-actions {display:flex;align-items:center;justify-content:space-between;padding-top:calc(var(--wd-pad)*.88)}
+#dialog[data-screen=dress] .wd-toggle {display:flex;align-items:center;position:relative;gap:10px;color:#e5f3ff;font-weight:600;font-size:clamp(13px,1.6vw,16px);min-height:38px;cursor:pointer}
+#dialog[data-screen=dress] .wd-toggle input {position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:pointer}
+#dialog[data-screen=dress] .wd-toggle i {
+  width:2.85em;height:1.56em;padding:.18em;box-shadow:inset 0 2px 4px #04113c80;
+  border-radius:3em;background:#091f50;outline:1px solid #6191d6;
+}
+#dialog[data-screen=dress] .wd-toggle i::after {content:"";display:block;background:#f9fdff;height:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 1px 3px #001a52a1;transition:transform .14s}
+#dialog[data-screen=dress] .wd-toggle input:checked+i {background:linear-gradient(#57efe0,#1ac0da);outline-color:#7ff8ff}
+#dialog[data-screen=dress] .wd-toggle input:checked+i::after {transform:translateX(1.29em)}
+#dialog[data-screen=dress] .wd-toggle input:focus-visible+i {outline:2px solid var(--wd-gold);outline-offset:3px}
+#dialog[data-screen=dress] #content .wd-save {
+  width:clamp(165px,25%,227px);height:clamp(45px,6.6dvh,55px);
+  color:#722809;font-size:clamp(15px,1.9vw,19px);font-weight:850;text-shadow:0 1px #fff1aa;
+  background:linear-gradient(#fff493,#ffcc33 55%,#ffa622);border:1px solid #ffef88;
+  box-shadow:inset 0 2px #fffad6a1,0 3px #ad541b,0 6px 12px #04153c88;
+}
+#dialog[data-screen=dress] #content .wd-save:hover {filter:brightness(1.07)}
+#dialog[data-screen=dress] .wd-save .i {stroke-width:3}
+
+@media (max-width:690px) and (min-height:501px), (orientation:portrait) and (max-width:880px) {
+  #dialog[data-screen=dress] {--wd-head:53px;--wd-pad:14px;width:min(510px,95vw)}
+  #dialog[data-screen=dress] #content {padding-top:0}
+  #dialog[data-screen=dress] .wd-tabs {position:static;height:44px;margin-bottom:11px}
+  #dialog[data-screen=dress] .wd-panes {height:auto;grid-template-columns:1fr;grid-template-rows:clamp(155px,min(57vw,29dvh),280px) clamp(208px,min(66vw,34dvh),300px)}
+  #dialog[data-screen=dress] .wd-caption {height:36px}
+  #dialog[data-screen=dress] #content .wd-item {font-size:clamp(12px,3.5vw,15px);gap:7%;border-radius:10px}
+  #dialog[data-screen=dress] .wd-mini {width:42%}
+  #dialog[data-screen=dress] .wd-caption span {font-size:12px}
+  #dialog[data-screen=dress] #content .wd-save {width:45%;gap:4px}
+  #dialog[data-screen=dress] .wd-fx-icon {width:28%}
+}
+@media (max-height:500px) and (orientation:landscape) {
+  #dialog[data-screen=dress] {--wd-head:44px;--wd-pad:10px;--wd-gap:5px;--wd-pane:clamp(168px,calc(94dvh - 121px),300px);border-radius:14px}
+  #dialog[data-screen=dress] #title {font-size:15px;gap:5px}
+  #dialog[data-screen=dress] #dismiss {width:29px;height:29px}
+  #dialog[data-screen=dress] .wd-tabs {left:24%;right:13%}
+  #dialog[data-screen=dress] #content .wd-tabs button {font-size:13px;gap:4px}
+  #dialog[data-screen=dress] .wd-panes {grid-template-columns:1.17fr 1fr}
+  #dialog[data-screen=dress] .wd-caption {height:34px;font-size:14px}
+  #dialog[data-screen=dress] #content .wd-save {height:36px;width:160px;font-size:15px}
+  #dialog[data-screen=dress] #content .wd-item {font-size:clamp(11px,1.7vw,14px);border-radius:9px;gap:6%;padding:0 3%}
+  #dialog[data-screen=dress] .wd-mini {width:min(43%,16dvh)}
+  #dialog[data-screen=dress] .wd-fx-icon {width:min(32%,13dvh)}
+  #dialog[data-screen=dress] .wd-mark {font-size:10px;padding:1px 2px 2px 4px}
+  #dialog[data-screen=dress] .wd-item canvas {height:30%;width:78%;transform:rotate(-3deg)}
+}
+@media (max-width:570px) and (orientation:landscape) {
+  #dialog[data-screen=dress] #title::before,#dialog[data-screen=dress] .wd-tabs .i {display:none}
+  #dialog[data-screen=dress] .wd-panes {grid-template-columns:1fr 1.1fr}
+  #dialog[data-screen=dress] .wd-mini {width:36%}
+  #dialog[data-screen=dress] .wd-caption span {display:none}
+}

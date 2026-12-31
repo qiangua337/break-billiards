@@ -1,0 +1,11 @@
+#strength .targetForce{display:none}
+#shoot.guided.pulling:not(.cancelPull) #strength .targetForce{
+  display:block;position:absolute;left:-3px;right:-3px;top:var(--goal);
+  height:6px;transform:translateY(-50%);border-block:1px solid #ffdf84;
+  box-shadow:0 0 6px #ffce4c88,inset 0 0 7px #ffce4c44;
+  z-index:3;border-radius:2px;pointer-events:none
+}
+#shoot.guided.pulling.onTarget .powerDisplay{box-shadow:inset 0 0 0 1px #7effb9,0 0 14px #65ffc262}
+#shoot.guided.pulling.onTarget #strength .targetForce{background:#64ffba6e;border-color:#89ffda}
+html[data-handheld] #matchFrame #cueAdvice{left:50%;max-width:75%;top:12.5%;font-size:clamp(11px,calc(var(--high)*.034),14px);line-height:1.25;pointer-events:none}
+html[data-handheld] #matchFrame .fine.held{color:#ffd87c;border-color:#ffc05d}

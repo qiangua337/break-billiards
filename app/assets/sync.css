@@ -1,0 +1,13 @@
+#hall #account{display:flex;gap:.4em;padding:0 .9em;max-width:13.6em;color:#ffe691;height:2.35em;background:linear-gradient(#1f418cce,#0f2466ed);border:1px solid #ffdc8b91;box-shadow:inset 0 1px 1px #a0ceff50;line-height:1.2;border-radius:2em;margin-left:auto}
+#hall #account.paid{color:#8cffdd;border-color:#67fbd391}
+#account span{text-overflow:ellipsis;white-space:nowrap;overflow:hidden;min-width:0;font-size:.9em}
+#account .i{width:1.16em;height:1.16em;flex:none}
+#hall #venue{margin-left:0}
+.syncHero{padding:15px;border-radius:14px;line-height:1.7;margin-bottom:14px;background:linear-gradient(125deg,#0c226e,#3667bb);border:1px solid #7ec8ff44;overflow-wrap:anywhere}
+.syncHero b{font-size:18px;color:#ffebb6}
+#syncNowLabel{font-size:13px;color:#aafbe5}
+#accountNote{margin:10px 0 0;text-align:center}
+#dialog[data-screen=account] #content .action{margin:10px 0 0}
+@media(max-width:650px){#hallStats{display:none}#hall .headbar{gap:5px}#hall #account{min-width:0;max-width:28vw;font-size:12px;padding:0 .6em}#hall #venue{height:2.35em}#hall .headbar #hSound,#hall .headbar #hGear{font-size:12px}#hall .headbar #profile{min-width:0;max-width:38vw;padding-right:.7em}#hall .headbar #myname{max-width:4.25em}#hall #venue span{display:none}}
+@media(max-width:370px){#hall #account .i{display:none}#hall #account{padding:0 .55em;height:2.55em}#hall #venue{padding:0 .48em}}
+@media(max-width:940px) and (orientation:landscape){#hall #account{font-size:11px;max-width:22vw}}

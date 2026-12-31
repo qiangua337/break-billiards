@@ -1,0 +1,126 @@
+#dialog[data-screen=history] {
+  width:min(780px,95vw);max-width:calc(100vw - 12px);max-height:95dvh;
+  --ld-pad:clamp(12px,2vw,23px);--ld-rule:#8ab7ff42;--ld-head:clamp(48px,7.5dvh,60px);
+  border:2px solid #aad7ffb0;border-radius:21px;
+  color:#f3f9ff;
+  background:radial-gradient(ellipse at 15% -14%,#3573c999,transparent 67%),linear-gradient(152deg,#173e86fa,#102659fc);
+  box-shadow:0 0 0 3px #12255c,0 24px 70px #030c2bb8,inset 0 0 14px #619afc44;
+  overscroll-behavior:contain;
+}
+#dialog[data-screen=history]::backdrop {background:#02133496;backdrop-filter:blur(5px)}
+#dialog[data-screen=history] .heading {
+  height:var(--ld-head);padding:0 var(--ld-pad);margin:0;
+  background:linear-gradient(#447ada4c,#183c8717);border-bottom:1px solid var(--ld-rule)
+}
+#dialog[data-screen=history] #title {display:flex;align-items:center;gap:.43em;font-size:clamp(18px,2.2vw,23px);font-weight:850;color:#fff4bc;text-shadow:0 2px #152758}
+#dialog[data-screen=history] #title::before {content:"";width:1.65em;aspect-ratio:1;background:url(hud.webp) 33.333% 100% /400% 200%;filter:drop-shadow(0 2px 2px #091848)}
+#dialog[data-screen=history] #dismiss {border:1px solid #a3d5ff66;background:#18316f;color:#fff}
+#dialog[data-screen=history] #content {padding:0 var(--ld-pad) calc(var(--ld-pad)*.8)}
+#dialog[data-screen=history] #content button {
+  min-height:0;border-radius:9px;background:#78b7ff1b;color:#deeeff;
+  border:1px solid #9ecfff59;padding:.55em .96em;gap:.34em;
+}
+#dialog[data-screen=history] #content button:enabled:hover {background:#75baff3d;color:#fff}
+#dialog[data-screen=history] #content :focus-visible {outline:2px solid #ffe9a7;outline-offset:1px}
+#dialog[data-screen=history] .ld-shell {
+  display:flex;flex-direction:column;
+  max-height:calc(95dvh - var(--ld-head) - .8 * var(--ld-pad) - 5px);
+  font-size:clamp(13px,1.38vw,15px);line-height:1.35
+}
+#dialog[data-screen=history] .ld-shell>* {flex:none}
+#dialog[data-screen=history] .ld-scope,
+#dialog[data-screen=history] .ld-paging,
+#dialog[data-screen=history] .ld-tools {display:flex;align-items:center;gap:9px}
+#dialog[data-screen=history] .ld-scope {padding:.66em 0;justify-content:space-between;font-size:.9em}
+#dialog[data-screen=history] .ld-scope strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:47%}
+#dialog[data-screen=history] .ld-status {color:#a2e9ff;text-align:right;overflow-wrap:anywhere}
+#dialog[data-screen=history] .ld-stats {
+  display:grid;grid-template-columns:repeat(4,1fr);padding:.75em 0;
+  border-radius:14px;border:1px solid #87c4ff47;box-shadow:inset 0 1px 5px #07163c54;
+  background:linear-gradient(100deg,#0d2e63dc,#0c245aaa);
+}
+#dialog[data-screen=history] .ld-stats div {display:grid;text-align:center;gap:.2em;border-right:1px solid var(--ld-rule);min-width:0}
+#dialog[data-screen=history] .ld-stats div:last-child {border:0}
+#dialog[data-screen=history] .ld-stats b {font:italic 800 clamp(23px,4dvh,34px)/1 Barlow,Arial,sans-serif;color:#ffe07c;text-shadow:0 2px #092054}
+#dialog[data-screen=history] .ld-stats span {font-size:.85em;color:#c6e4ff}
+#dialog[data-screen=history] .ld-details {font-size:.84em;line-height:1.5;color:#c3dafa;padding:.56em 0 0;text-align:center}
+#dialog[data-screen=history] .ld-details:empty {display:none}
+#dialog[data-screen=history] .ld-filters {display:grid;grid-template-columns:minmax(110px,2.1fr) repeat(3,minmax(0,1fr));gap:8px;padding:.82em 0}
+#dialog[data-screen=history] .ld-filters input,
+#dialog[data-screen=history] .ld-filters select {
+  width:100%;min-width:0;height:38px;border:1px solid #90c7ff59;
+  background:#0b2253;color:#f0f7ff;border-radius:9px;font-size:.94em;padding:0 .68em;
+}
+#dialog[data-screen=history] .ld-filters input {user-select:text;-webkit-user-select:text}
+#dialog[data-screen=history] .ld-filters input::placeholder {color:#b5c9e4}
+#dialog[data-screen=history] .ld-list {
+  overflow:auto;scrollbar-width:thin;scrollbar-color:#5489c8 #0001;
+  flex:0 1 auto;min-height:56px;max-height:466px;
+  border-block:1px solid var(--ld-rule);overscroll-behavior:contain;
+}
+#dialog[data-screen=history] .ld-row {
+  display:grid;align-items:center;grid-template-columns:3.3em minmax(0,1fr) 5.4em 7.5em;
+  gap:1em;padding:.84em .36em;border-top:1px solid #a4ceff27;
+}
+#dialog[data-screen=history] .ld-row:first-child {border-top:0}
+#dialog[data-screen=history] .ld-match {display:grid;gap:.26em;min-width:0;line-height:1.4}
+#dialog[data-screen=history] .ld-match b {font-size:1.03em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#dialog[data-screen=history] .ld-match span {font-size:.82em;color:#bdd3f5;overflow-wrap:anywhere}
+#dialog[data-screen=history] .ld-match span:last-child {color:#9fbee9}
+#dialog[data-screen=history] .ld-result {
+  background:#ff929e24;color:#ffd1d7;text-align:center;
+  padding:.44em 0;font-weight:800;border:1px solid #ff93a350;border-radius:9px;
+}
+#dialog[data-screen=history] .ld-row[data-outcome=won] .ld-result {
+  color:#ffed95;background:linear-gradient(#ab743957,#9d652629);
+  border-color:#ffda756e;text-shadow:0 1px #68411e;
+}
+#dialog[data-screen=history] .ld-row[data-outcome=aborted] .ld-result {color:#c6d7ed;background:#5262867d;border-color:#9ab4de4d}
+#dialog[data-screen=history] .ld-score {white-space:nowrap;color:#fff8dc;text-align:center;font:italic 800 1.66em/1 Barlow,Arial,sans-serif}
+#dialog[data-screen=history] #content .ld-watch {font-size:.9em;justify-self:stretch;padding:.64em .34em;background:#68daff1f;color:#b5f4ff}
+#dialog[data-screen=history] .ld-paging {padding:.72em 0;font-size:.89em;color:#bbd5f8;gap:.6em}
+#dialog[data-screen=history] .ld-paging span {margin-right:auto}
+#dialog[data-screen=history] .ld-paging b {color:#f2f8ff;white-space:nowrap;font-variant-numeric:tabular-nums}
+#dialog[data-screen=history] #content .ld-paging button {height:30px;width:35px;padding:0}
+#dialog[data-screen=history] .ld-prev svg {transform:rotate(180deg)}
+#dialog[data-screen=history] .ld-tools {justify-content:flex-end;flex-wrap:wrap;font-size:.92em}
+#dialog[data-screen=history] #content .ld-sync {
+  margin-right:auto;background:linear-gradient(#ffeb8b,#ffb02c);color:#6e2b06;
+  border-color:#ffeea5;box-shadow:0 2px 0 #91431a;
+}
+#dialog[data-screen=history] .ld-feedback {font-size:.88em;color:#acffe8;margin-top:.72em;overflow-wrap:anywhere}
+#dialog[data-screen=history] .ld-error {color:#ffd1ac}
+#dialog[data-screen=history] .ld-empty {min-height:100px;display:grid;place-items:center;text-align:center;color:#bee1ff;font-size:.95em;line-height:1.6}
+@media(max-width:570px) and (orientation:portrait) {
+  #dialog[data-screen=history] {--ld-pad:12px}
+  #dialog[data-screen=history] .ld-filters {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #dialog[data-screen=history] .ld-filters input {grid-column:1/-1}
+  #dialog[data-screen=history] .ld-filters select {padding:0 .29em;height:34px}
+  #dialog[data-screen=history] .ld-row {grid-template-columns:2.8em minmax(0,1fr) 4em 2.85em;gap:.55em;padding-inline:0}
+  #dialog[data-screen=history] .ld-result {font-size:.91em}
+  #dialog[data-screen=history] .ld-score {font-size:1.43em}
+  #dialog[data-screen=history] .ld-watch span {display:none}
+  #dialog[data-screen=history] .ld-watch .i {height:1.64em;width:1.64em}
+  #dialog[data-screen=history] .ld-tools {gap:6px}
+  #dialog[data-screen=history] #content .ld-tools button {padding:.68em .76em}
+}
+@media(max-width:360px) {
+  #dialog[data-screen=history] #content .ld-tools button {padding:.67em .58em}
+  #dialog[data-screen=history] #content .ld-tools .i {display:none}
+}
+@media(max-height:530px) and (orientation:landscape) {
+  #dialog[data-screen=history] {--ld-pad:9px;--ld-head:37px;width:min(810px,96vw);border-radius:15px}
+  #dialog[data-screen=history] #title {font-size:15px}
+  #dialog[data-screen=history] .ld-shell {font-size:12px}
+  #dialog[data-screen=history] .ld-scope {position:absolute;left:27%;right:61px;top:0;height:37px}
+  #dialog[data-screen=history] .ld-stats {padding:.52em 0}
+  #dialog[data-screen=history] .ld-stats div {display:flex;align-items:center;justify-content:center;gap:.65em;flex-direction:row-reverse}
+  #dialog[data-screen=history] .ld-stats b {font-size:19px}
+  #dialog[data-screen=history] .ld-details {padding:.38em 0 0}
+  #dialog[data-screen=history] .ld-filters {padding:.49em 0}
+  #dialog[data-screen=history] .ld-filters select,#dialog[data-screen=history] .ld-filters input {height:31px}
+  #dialog[data-screen=history] .ld-list {min-height:45px}
+  #dialog[data-screen=history] .ld-row {padding:.5em .3em}
+  #dialog[data-screen=history] .ld-paging {padding:.38em 0}
+  #dialog[data-screen=history] .ld-empty {min-height:fit-content;padding:1.2em 0}
+}

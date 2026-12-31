@@ -1,0 +1,126 @@
+/* Friend rooms. Keep app, web and desktop choices together and give the
+   invite a dedicated QR column on a landscape phone. */
+#dialog[data-screen=online] #content .tabs,
+#dialog[data-screen=online] .roomMethods{
+  display:flex;gap:5px;margin:0 0 12px;padding:4px;
+  background:#06173769;border:1px solid #a1d9ff36;border-radius:14px
+}
+#dialog[data-screen=online] #content :is(.tabs,.roomMethods) button{
+  flex:1;min-width:0;min-height:39px;color:#c1dcff;background:transparent;border:1px solid transparent;font-size:14px
+}
+#dialog[data-screen=online] #content .tabs .selected{
+  color:white;border-color:#90d5ff8c;background:linear-gradient(#4594ef,#215dc4);
+  text-shadow:0 1px 3px #154187;box-shadow:inset 0 1px 0 #ffffff2e,0 2px 5px #061d5480
+}
+#dialog[data-screen=online] #content :is(.roomMethods,.formats) .selected{
+  border-color:#5df8dd96;color:#a6ffee;background:linear-gradient(135deg,#12c6a34d,#1c96973d);
+  box-shadow:inset 0 1px 0 #c3fff516
+}
+#dialog[data-screen=online] #content .backToRoom{
+  margin:0 0 10px;width:100%;color:#fff3ab;border-color:#ffda7847;
+  background:#ffbe560e;min-height:38px;font-size:14px;letter-spacing:.04em
+}
+#dialog[data-screen=online] .field input::placeholder{color:#b0c5e4}
+#dialog[data-screen=online] #content .note{font-size:13px;line-height:1.5;margin:12px 0 0;color:#cee0fa}
+#dialog[data-screen=online] #androidCloud{font-size:17px}
+#dialog[data-screen=online] #content #androidCloud + #connect{margin-top:18px;padding-top:14px;border-top:1px solid #bedcff32}
+#dialog[data-screen=online] #content #androidCloud + #connect #ok{
+  color:#062e3a;text-shadow:none;background:linear-gradient(#8cffe1,#34d5cd);box-shadow:inset 0 0 0 1px #b3fff0,0 3px #137f92
+}
+#dialog[data-screen=room] #content .shareLink{
+  padding:7px 10px;background:#06152285;border-radius:9px;line-height:1.4;
+  text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:100%;user-select:all;-webkit-user-select:all
+}
+#dialog[data-screen=room] #content .room-code{color:#ffe192;font-weight:800;text-shadow:0 2px 6px #192a39}
+#dialog[data-screen=room] #content .pair{margin:10px 0 0}
+#dialog[data-screen=room] #content .qr{border-radius:10px}
+@media (max-width:500px) and (max-height:705px) {
+  #dialog[data-screen=online] .heading{padding:7px 16px;margin-bottom:9px}
+  #dialog[data-screen=online] #content{padding-bottom:14px}
+  #dialog[data-screen=online] #content :is(.roomMethods,.tabs){margin-bottom:6px}
+  #dialog[data-screen=online] #content :is(.field,h3,.action,.note){margin-top:7px;gap:3px}
+  #dialog[data-screen=online] #content :is(input,select){padding:8px 10px}
+}
+/* data-wide-dialog includes the virtual landscape on rotation-locked iOS. */
+html[data-wide-dialog] body #dialog[open]:is([data-screen=online],[data-screen=room]){
+  width:min(656px,calc(var(--wide) - 24px));--gapRoom:clamp(5px,calc(var(--high)*.03 - 3px),12px);
+  --touchRoom:clamp(34px,calc(var(--high)*.12),44px)
+}
+html[data-wide-dialog] body #dialog[open]:is([data-screen=online],[data-screen=room]) .heading{padding:5px 17px;margin-bottom:0}
+html[data-wide-dialog] body #dialog[open]:is([data-screen=online],[data-screen=room]) #content{
+  display:grid;gap:var(--gapRoom) 14px;align-items:center;padding:var(--gapRoom) 16px calc(var(--gapRoom) + 5px)
+}
+html[data-wide-dialog] #dialog:is([data-screen=online],[data-screen=room]) #content button:not(.inline){min-height:var(--touchRoom);font-size:14px}
+html[data-wide-dialog] #dialog[data-screen=online] #content{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-wide-dialog] #dialog[data-screen=online] #content :is(.tabs,.roomMethods){padding:2px;gap:3px;margin:0}
+html[data-wide-dialog] #dialog[data-screen=online] #content :is(.tabs,.roomMethods) button{min-height:calc(var(--touchRoom) - 3px)}
+html[data-wide-dialog] #dialog[data-screen=online] #content :is(.backToRoom,.tabs:last-of-type,#androidCloud,#connect){grid-column:1/-1;margin:0;padding:0;border-top-width:0}
+html[data-wide-dialog] #dialog[data-screen=online] #content #connect{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:var(--gapRoom) 14px
+}
+html[data-wide-dialog] #dialog[data-screen=online] #connect :is(.field,h3,.action,.note,.error){margin:0}
+html[data-wide-dialog] #dialog[data-screen=online] #connect .field{
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;color:#c5dfff;font-size:13px
+}
+html[data-wide-dialog] #dialog[data-screen=online] #connect .field :is(input,select){height:var(--touchRoom);padding:4px 9px;width:100%}
+html[data-wide-dialog] #dialog[data-screen=online] #connect .formatBlock{
+  grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center
+}
+html[data-wide-dialog] #dialog[data-screen=online] #connect h3{font-weight:500;font-size:13px;color:#c5dfff}
+html[data-wide-dialog] #dialog[data-screen=online] #content #connect .note{font-size:12px;line-height:1.5;margin:0}
+html[data-wide-dialog] #dialog[data-screen=online] #connect .error:not([hidden]){grid-column:1/-1}
+html[data-wide-dialog] #dialog[data-screen=online] #connect .action{grid-column:2}
+html[data-wide-dialog] #dialog[data-screen=online] #content #androidCloud+#connect{margin:0;border:none;padding:0}
+html[data-wide-dialog] #dialog[data-screen=online] #connect:has(#code) .field{
+  grid-template-columns:1fr;gap:3px
+}
+html[data-wide-dialog] #dialog[data-screen=room] #content{grid-template-columns:35% minmax(0,1fr);grid-auto-rows:auto;align-content:center}
+html[data-wide-dialog] #dialog[data-screen=room] #content>:not(div.center){grid-column:2;margin:0}
+html[data-wide-dialog] #dialog[data-screen=room] #content>div.center:not(:has(.qr)){
+  grid-area:1/1/6/2;align-self:center;min-width:0;
+  padding-right:12px;border-right:1px solid #a7dbe934
+}
+html[data-wide-dialog] #dialog[data-screen=room] #content .roomPair{padding:0}
+html[data-wide-dialog] #dialog[data-screen=room] #content .roomPair:after{top:50%}
+html[data-wide-dialog] #dialog[data-screen=room] #content .roomRole{gap:6px}
+html[data-wide-dialog] #dialog[data-screen=room] #content .roomRole i{height:var(--touchRoom)}
+html[data-wide-dialog] #dialog[data-screen=room] #content>div.center small{font-size:11px;line-height:1.2}
+html[data-wide-dialog] #dialog[data-screen=room] #content .room-code{font-size:24px;line-height:1.22}
+html[data-wide-dialog] #dialog[data-screen=room] #content>div.center p{font-size:12px;line-height:1.4;margin:5px auto}
+html[data-wide-dialog] #dialog[data-screen=room] #content .shareLink{font-size:11px;padding:4px 7px}
+html[data-wide-dialog] #dialog[data-screen=room] #content:has(.qr){
+  grid-template-columns:34% repeat(2,minmax(0,1fr));column-gap:10px
+}
+html[data-wide-dialog] #dialog[data-screen=room] #content:has(.qr)>:not(div.center){grid-column:2/-1}
+html[data-wide-dialog] #dialog[data-screen=room] #content>div.center:has(.qr){display:contents}
+html[data-wide-dialog] #dialog[data-screen=room] #content>div.center:has(.qr) small{grid-area:1/1;align-self:start;line-height:1.2}
+html[data-wide-dialog] #dialog[data-screen=room] #content>div.center:has(.qr) .room-code{grid-area:1/1;align-self:end;line-height:1;font-size:21px}
+html[data-wide-dialog] #dialog[data-screen=room] #content:has(.qr) .roomPair{min-height:38px}
+html[data-wide-dialog] #dialog[data-screen=room] #content>div.center .qr{
+  grid-area:2/1/6/2;align-self:center;margin:auto;max-width:100%;border:4px solid #fff;width:clamp(104px,calc(var(--high) - 155px),167px)
+}
+html[data-wide-dialog] #dialog[data-screen=room] #content>div.center:has(.qr) p{
+  grid-area:2/2/3/-1;text-align:left;color:#d8e8f2;line-height:1.4;margin:0
+}
+html[data-wide-dialog] #dialog[data-screen=room] #content>div.center:has(.qr) .shareLink{
+  grid-area:3/2/4/-1;text-align:left;color:#a9c7da;line-height:1.4
+}
+html[data-wide-dialog] #dialog[data-screen=room] #content:has(.qr) #inviteFriend{grid-column:2/3}
+html[data-wide-dialog] #dialog[data-screen=room] #content:has(.qr) #inviteFriend+#copyLink{grid-column:3/4}
+html[data-wide-dialog] #dialog[data-screen=room] #content .action .i{width:15px;height:15px}
+html[data-wide-dialog] #dialog[data-screen=online] #connect .note{text-wrap:balance}
+html[data-wide-dialog] #dialog[data-screen=online] #content #connect:has(.formatBlock) .note{font-size:13px}
+
+#dialog[data-screen=room] #content .center p{text-wrap:balance}
+#dialog[data-screen=online] #connect select{
+  appearance:none;-webkit-appearance:none;
+  background-color:#0c2054a8;
+  background-image:linear-gradient(45deg,transparent 48%,#d5ecff 52%),linear-gradient(135deg,#d5ecff 48%,transparent 52%);
+  background-repeat:no-repeat;background-size:6px 6px;background-position:right 17px center,right 11px center
+}
+#dialog[data-screen=online] #connect option{background-color:#10204b}
+html[data-wide-dialog] body #dialog[open][data-screen=online]:has(.backToRoom){
+  --gapRoom:clamp(3px,calc(var(--high)*.06 - 14px),10px)
+}
+html[data-wide-dialog][data-short] body #dialog[open][data-screen=online] .heading{padding-block:2px}
+html[data-wide-dialog][data-short] #dialog[data-screen=online] #content #restoreRoom{min-height:32px}

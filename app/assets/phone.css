@@ -1,0 +1,147 @@
+/* The phone entry module enables this layer only on touch devices. Keep the
+   background edge-to-edge and all interactive elements inside the cutouts. */
+html[data-handheld]{
+  --phone-top:env(safe-area-inset-top,0px);
+  --phone-bottom:env(safe-area-inset-bottom,0px);
+  --phone-left:env(safe-area-inset-left,0px);
+  --phone-right:env(safe-area-inset-right,0px);
+  --phone-h:100vh;
+  --usable-w:calc(100vw - var(--phone-left) - var(--phone-right));
+  --usable-h:calc(var(--phone-h) - var(--phone-top) - var(--phone-bottom));
+  --height:calc(var(--usable-h) - var(--header) - var(--scores) - var(--tip) - 7px);
+  --width:min(calc(var(--usable-w) - 2 * var(--rail)),calc(var(--height) * 1.81169),1590px);
+  --table:calc(var(--width) * .551971);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+@supports(height:100dvh){html[data-handheld]{--phone-h:100dvh}}
+html[data-handheld] body{
+  height:var(--phone-h);padding:var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left);
+}
+html[data-handheld] main{height:calc(var(--usable-h) - var(--header))}
+html[data-handheld] #hall{height:var(--phone-h);padding:var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left)}
+html[data-handheld] .hallCenter{inset:var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left)}
+html[data-handheld] .headbar{padding-inline:3%}
+html[data-handheld] #hall .hallDock{padding-inline:3%;min-height:0}
+html[data-handheld] :is(#hall,#board,header,#scoreline,#spin-pad){-webkit-touch-callout:none}
+html[data-handheld] :is(#shoot,#wheel,.fine,#live,#spin-pad){touch-action:none}
+html[data-handheld] #dialog{
+  --dt:max(var(--phone-top),var(--keyboard-top,0px));
+  --db:max(var(--phone-bottom),var(--keyboard-bottom,0px));
+  inset:var(--dt) var(--phone-right) var(--db) var(--phone-left);margin:auto;
+  max-height:calc(var(--phone-h) - var(--dt) - var(--db) - 14px);
+  max-width:calc(var(--usable-w) - 18px);
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  scroll-padding-block:14px;
+}
+html[data-handheld] #dialog :is(input,select,textarea){font-size:16px}
+html[data-handheld] #dialog :is(input,textarea,.shareLink,.room-code){
+  user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;
+}
+html[data-handheld] #dismiss{min-width:38px;min-height:38px;flex:none}
+html[data-handheld] #toast{max-width:calc(var(--usable-w) - 24px);bottom:calc(var(--phone-bottom) + 14px)}
+html[data-handheld] :is(#scoreline,#hints,#tip){max-width:var(--usable-w)}
+html[data-handheld] .details{overflow:hidden;text-overflow:ellipsis}
+html[data-handheld][data-native-screen] :is(#fullscreen,#fullToggle){display:none}
+html[data-handheld][data-native-screen] #playBook{grid-column:1/-1}
+html[data-handheld] #board{--gutter:calc((var(--rail) - var(--drop)) / 2)}
+html[data-handheld] #fineLeft,html[data-handheld] #fineRight{min-width:min(40px,var(--drop));touch-action:none}
+
+/* Mobile-sized portrait tables retain the game's quarter-turn transform and
+   therefore use exactly the same touch-to-table transform as the renderer. */
+@media(orientation:portrait) and (max-aspect-ratio:9/10) {
+  html[data-handheld]{
+    --header:clamp(46px,calc(var(--usable-h) * .066),70px);
+    --scores:clamp(56px,calc(var(--usable-h) * .084),90px);
+    --tip:clamp(26px,calc(var(--usable-h) * .04),38px);
+    --rail:clamp(43px,11.8vw,74px);
+    --width:min(calc(var(--usable-w) - 2 * var(--rail)),calc(var(--height) * .551971));
+    --table:calc(var(--width) * 1.81169);
+  }
+  html[data-handheld] #board{--drop:min(68px,calc(var(--rail) - 3px))}
+  html[data-handheld] #board :is(#shoot,.panel){top:50%;height:91%;transform:translateY(-50%)}
+  html[data-handheld] #board :is(#shoot,#shoot:active,#shoot:hover){transform:translateY(-50%)}
+  html[data-handheld] .fine{height:36px}
+  html[data-handheld] #spin{min-height:42px}
+  html[data-handheld] #tip{max-width:94%;line-height:1.3}
+  html[data-handheld] #scoreline{width:100%}
+  html[data-handheld] #scoreboard{width:calc(100% - 84px)}
+  html[data-handheld] #scoreline button{width:36px;height:40px;padding:0}
+}
+@media(orientation:portrait) and (max-aspect-ratio:7/10) {
+  html[data-handheld] #hall .headbar{min-height:56px}
+  html[data-handheld] #hall .hallDock{min-height:59px}
+  html[data-handheld] #hall .hallCenter{gap:calc(var(--usable-h) * .022);padding-bottom:0}
+  html[data-handheld] #hall .duo{gap:calc(var(--usable-h) * .025)}
+  html[data-handheld] #hall .entrance{width:min(83vw,calc(var(--usable-h) * .432))}
+  html[data-handheld] #hall h1{font-size:min(9vw,calc(var(--usable-h) * .052))}
+  html[data-handheld] .modeRibbon strong{font-size:min(8vw,calc(var(--usable-h) * .043))}
+  html[data-handheld] .modeRibbon small{font-size:clamp(10px,3.05vw,15px)}
+}
+@media(max-width:600px) {
+  html[data-handheld] header{gap:4px;padding-inline:1.4vw}
+  html[data-handheld] header nav{gap:1px}
+  html[data-handheld] header nav button{padding-inline:5px;min-width:33px;height:37px}
+  html[data-handheld] header #multi{margin-left:1px;padding-inline:7px}
+  html[data-handheld] #home{height:38px;min-width:32px;padding:0}
+  html[data-handheld] .player .details{font-size:clamp(9px,2.6vw,12px)}
+  html[data-handheld] .player .details:before{display:none}
+  html[data-handheld] #hall .hallDock button:not(#quick){min-height:44px;white-space:nowrap}
+  html[data-handheld] #hall .hallDock button:not(#quick) .art{width:2.35em}
+  html[data-handheld] #hall #quick small{max-width:21vw;overflow:hidden;text-overflow:ellipsis}
+  html[data-handheld] #content{padding-inline:15px}
+  html[data-handheld] .matchRow{gap:7px;grid-template-columns:minmax(0,1fr) auto auto}
+  html[data-handheld] .matchRow b{max-width:100%}
+}
+@media(max-width:400px) {
+  html[data-handheld] #hallStats{display:none}
+  html[data-handheld] #quick small{display:none}
+  html[data-handheld] #hall #quick{width:22vw}
+  html[data-handheld] .player{gap:4px}
+  html[data-handheld] .player .score{font-size:26px}
+  html[data-handheld] .portrait{width:30px}
+  html[data-handheld] .pdata strong{font-size:11px}
+}
+
+/* The landscape header shares the score strip, leaving room for the pull
+   control and fine wheel even on a short browser viewport with visible bars. */
+@media(orientation:landscape) and (max-height:505px) {
+  html[data-handheld]{
+    --scores:clamp(45px,calc(var(--usable-h) * .142),53px);
+    --rail:clamp(54px,calc(var(--usable-w) * .09),86px);
+  }
+  html[data-handheld] header{
+    top:var(--phone-top);left:var(--phone-left);width:var(--usable-w);gap:3px;padding-inline:4px
+  }
+  html[data-handheld] header nav{gap:1px}
+  html[data-handheld] header nav button{min-width:33px;min-height:34px;padding:4px}
+  html[data-handheld] header :is(#home,#mode){min-height:34px}
+  html[data-handheld] header #multi{margin:0;padding:4px;display:inline-flex}
+  html[data-handheld] #multi .i{display:block}
+  html[data-handheld] #multi span,html[data-handheld] #hints{display:none}
+  html[data-handheld] #scoreline{width:100%;height:var(--scores)}
+  html[data-handheld] #scoreboard{width:min(53%,calc(100% - 298px),455px)}
+  html[data-handheld] #session{left:calc((var(--usable-w) - var(--width)) / 4 - 17px)}
+  html[data-handheld] #reset{right:calc((var(--usable-w) - var(--width)) / 4 - 17px)}
+  html[data-handheld] #board{--gutter:calc((var(--usable-w) - var(--width) - var(--drop) * 2) / 4)}
+  html[data-handheld] .headbar{padding-top:0}
+  html[data-handheld] .hallCenter{padding-bottom:calc(var(--usable-h) * .035)}
+  html[data-handheld] .entrance{width:calc(var(--usable-h) * .498)}
+  html[data-handheld] #hall .hallDock{gap:3vw}
+  html[data-handheld] #hall .hallDock button:not(#quick){font-size:clamp(10px,2.9dvh,14px)}
+  html[data-handheld] #strength{inset:4% 0}
+  html[data-handheld] .fine{height:26px}
+  html[data-handheld] .fineTune{min-height:0}
+  html[data-handheld] #wheel{min-height:36px}
+}
+@media(orientation:landscape) and (max-width:710px) {
+  html[data-handheld] .player .portrait{width:24px}
+  html[data-handheld] .player .details{font-size:9px}
+  html[data-handheld] .player .details:before{display:none}
+  html[data-handheld] .player .pdata strong{font-size:10px}
+  html[data-handheld] #venue span,html[data-handheld] #hall #quick small{display:none}
+}
+@media(orientation:landscape) and (max-height:320px) {
+  html[data-handheld] #hallStats,html[data-handheld] #pullText{display:none}
+  html[data-handheld] #hall h1{font-size:7dvh}
+  html[data-handheld] .hallDock .art{width:2em}
+}

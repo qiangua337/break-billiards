@@ -1,0 +1,26 @@
+{
+  "name": "break-billiards",
+  "version": "1.8.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "prepare": "node scripts/qr.mjs",
+    "start": "node app/server.mjs",
+    "test": "node --test tests/*.test.mjs cloud/*.test.mjs",
+    "build:mobile": "node mobile/bundle.mjs && node pwa/build.mjs --phone-js --out direct18/static",
+    "preview:mobile": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.6",
+    "jsqr": "1.4.0"
+  }
+}

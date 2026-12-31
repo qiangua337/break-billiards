@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "BREAK 台球俱乐部",
+  "short_name": "BREAK 台球",
+  "description": "在手机上练习击球、挑战电脑，或与好友在线对战。",
+  "lang": "zh-CN",
+  "scope": "/",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "theme_color": "#0b111a",
+  "background_color": "#0b111a",
+  "categories": ["games", "sports"],
+  "icons": [
+    { "src": "/assets/icon192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

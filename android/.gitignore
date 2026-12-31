@@ -1,0 +1,13 @@
+/build/
+/downloads/
+/tools/
+/.local/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.dpapi
+*.key
+*.pem
+*.apk
+*.aab

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071721">
+<meta name="color-scheme" content="dark">
+<title>BREAK 台球 · 手机安装</title>
+<link rel="icon" href="/assets/icon192.png">
+<link rel="apple-touch-icon" href="/assets/icon192.png">
+<style>
+*{box-sizing:border-box}
+html{font-size:16px;background:#06131d;color:#f1f8ff}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+  padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+  font:1rem/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:radial-gradient(ellipse at 12% 3%,#18463f90,transparent 50%),radial-gradient(ellipse at 98% 48%,#12376265,transparent 55%),linear-gradient(140deg,#071b27,#050f1a)}
+main{width:100%;max-width:1050px;min-width:0}
+header,.brand,.tabs,.cta,.foot,.tab{display:flex;align-items:center}
+header,.foot{justify-content:space-between;gap:10px}
+.brand{gap:12px}
+.brand img{width:50px;height:50px;display:block}
+h1{font-size:1.42rem;line-height:1.2;margin:0;white-space:nowrap}
+h1 b{font:italic 1000 1.75rem/1 Arial,sans-serif;letter-spacing:-1.5px;color:#74ffda}
+.version{font-size:.88rem;font-variant-numeric:tabular-nums;letter-spacing:.05em;color:#ffe49b;padding:3px 12px;border:1px solid #e7bc5745;background:#ffe49b09;border-radius:2rem;white-space:nowrap}
+.layout{margin:26px 0;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(340px,1fr);align-items:center;gap:clamp(22px,4vw,50px)}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:844/390;object-fit:contain;border-radius:16px;border:1px solid #85e5d35c;box-shadow:0 16px 55px #0005,0 0 28px #3effc709;background:#0b1e2d}
+figcaption{margin-top:18px;text-align:center;color:#bfdae3;font-size:1rem}
+figcaption strong{color:#7cf3d5;font-weight:600}
+.installer{padding:22px;border-radius:22px;border:1px solid #a4d7fa2e;box-shadow:0 10px 40px #0003;background:linear-gradient(145deg,#153145,#0c2135)}
+h2{font-size:1.35rem;line-height:1.2;margin:0 0 17px}
+.tabs{border-radius:14px;background:#041527b8;padding:4px;gap:4px}
+.tab,.cta{justify-content:center;text-decoration:none;font-weight:750;gap:9px;font-size:1rem}
+.tab{flex:1;min-height:46px;border:1px solid transparent;border-radius:11px;color:#c4d9e6}
+.tab[aria-current="true"]{background:#184f50;color:#86ffe1;border-color:#6be8cf78;box-shadow:0 2px 6px #0003}
+svg{display:inline-block;width:1.25em;height:1.25em;flex-shrink:0;fill:currentColor;vertical-align:-.28em}
+.cta{min-height:56px;background:linear-gradient(#ffe985,#ffbf39);color:#351c02;box-shadow:inset 0 0 0 1px #ffed9d,0 3px #bb7717,0 7px 16px #10090255;margin:18px 0;border-radius:14px;font-size:1.08rem}
+.cta.ios{background:linear-gradient(#88ffde,#33deb3);color:#052d2c;box-shadow:inset 0 0 0 1px #b4ffe9,0 3px #119c83,0 7px 16px #07171855}
+a:focus-visible{outline:3px solid white;outline-offset:3px}
+a:active{filter:brightness(.94)}
+ol{margin:15px 0 0;padding:0;list-style:none;color:#d1e5f0;counter-reset:steps}
+li{counter-increment:steps;display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;line-height:1.6}
+li+li{margin-top:9px}
+li:before{content:counter(steps);color:#8df1da;display:grid;place-items:center;border-radius:50%;font-size:.875rem;font-weight:700;width:23px;height:23px;margin-top:2px;background:#6ffada1a}
+li b{color:#fff}
+.foot{border-top:1px solid #a8d6fa29;padding-top:17px;color:#b0ccd9;flex-wrap:wrap}
+.foot a{color:#88f4db;text-underline-offset:4px;white-space:nowrap;font-weight:650}
+@media(max-width:790px){
+  main{max-width:540px}.layout{grid-template-columns:1fr;gap:20px;margin:18px 0 21px}
+  .installer{padding:18px}.brand img{width:42px;height:42px}
+  figcaption{margin-top:12px}h2{font-size:1.2rem;margin-bottom:13px}
+}
+@media(max-width:380px){
+  .brand{gap:8px}.brand img{width:36px;height:36px}h1{font-size:1.12rem}h1 b{font-size:1.42rem}
+  .version{padding:2px 9px}.installer{padding:14px}.tab{gap:6px}.cta{font-size:1rem}
+}
+@media(orientation:landscape) and (min-width:600px) and (max-height:500px){
+  main{max-width:980px}.layout{grid-template-columns:minmax(0,1fr) minmax(285px,1.05fr);gap:18px;margin:10px 0 14px}
+  .brand img{width:34px;height:34px}h1{font-size:1.15rem}h1 b{font-size:1.4rem}
+  .installer{padding:14px}h2{font-size:1.15rem;margin-bottom:10px}
+  .tab{min-height:40px}.cta{min-height:46px;margin:12px 0}
+  ol{margin:12px 0 0}li+li{margin-top:6px}figcaption{margin-top:10px}
+  .foot{padding-top:10px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><img src="/assets/icon192.png" width="50" height="50" alt=""><h1><b>BREAK</b> 台球</h1></div>
+    <span class="version">1.8 · 无广告</span>
+  </header>
+  <div class="layout">
+    <figure>
+      <img src="/assets/table.webp" width="844" height="390" alt="横屏球桌实景，左侧是球杆力度条，右侧是角度滚轮">
+      <figcaption><strong>横屏开局</strong> · 左手拉杆蓄力，右手同步微调</figcaption>
+    </figure>
+    <section class="installer" aria-labelledby="install">
+      <h2 id="install">安装到手机</h2>
+      <nav class="tabs" aria-label="选择手机系统">
+        <a class="tab" href="#android" aria-controls="panel-android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.3 3.3a.65.65 0 0 1 1.1-.7l2.15 3.6a11.4 11.4 0 0 1 6.9 0l2.15-3.6a.65.65 0 0 1 1.1.7l-2 3.35A10.97 10.97 0 0 1 23 16H1a10.97 10.97 0 0 1 6.3-9.35ZM6.8 13a1.15 1.15 0 1 0 0-2.3 1.15 1.15 0 0 0 0 2.3Zm10.4 0a1.15 1.15 0 1 0 0-2.3 1.15 1.15 0 0 0 0 2.3ZM1 17.5h22v1.25a2.25 2.25 0 0 1-2.25 2.25H3.25A2.25 2.25 0 0 1 1 18.75Z"/></svg>安卓</a>
+        <a class="tab" href="#ios" aria-controls="panel-ios"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5.5" y="1.7" width="13" height="20.6" rx="3.2"/><path d="M10 4h4m-4 15.7h4" stroke-linecap="round"/></g></svg>iPhone</a>
+      </nav>
+      <div id="panel-android">
+        <a class="cta" href="/BREAK-community.apk" download="BREAK-community.apk">下载安卓社区版</a>
+        <ol>
+          <li><span>请用<b>手机浏览器</b>下载，支持安卓 8.0 及以上版本。</span></li>
+          <li><span>下载完成后打开 APK，按提示安装。请确认软件包来自可信的维护者。</span></li>
+        </ol>
+      </div>
+      <div id="panel-ios">
+        <a class="cta ios" href="/">安装到 iPhone</a>
+        <ol>
+          <li><span>在 <b>Safari</b> 里点上方按钮，进入球房。</span></li>
+          <li><span>点<b>共享</b>，选<b>添加到主屏幕</b>。如果看到“作为网页 App 打开”，请保持开启。</span></li>
+          <li><span>点<b>添加</b>，以后从主屏幕打开游戏。</span></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+  <footer class="foot"><span>免登录邀请好友，也可单机挑战 AI</span><a href="/">直接进球房</a></footer>
+</main>
+<script>
+(() => {
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function showPlatform() {
+    const hash = location.hash.toLowerCase();
+    const selected = ['#android', '#ios'].includes(hash) ? hash : ios ? '#ios' : '#android';
+    for (const link of document.querySelectorAll('.tab')) {
+      const current = link.hash === selected;
+      link.setAttribute('aria-current', String(current));
+      document.getElementById(link.getAttribute('aria-controls')).hidden = !current;
+    }
+  }
+  window.addEventListener('hashchange', showPlatform);
+  showPlatform();
+})();
+</script>
+</body>
+</html>

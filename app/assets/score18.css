@@ -1,0 +1,66 @@
+/* Turn and target details reuse the score strip without resizing the table. */
+#scoreboard .s18-data{container-type:inline-size}
+#scoreboard .s18-head{display:flex;align-items:center;gap:5px}
+#scoreboard #p1 .s18-head{flex-direction:row-reverse}
+#scoreboard .s18-head strong{min-width:0}
+#scoreboard .s18-turn:not([hidden]){
+  display:inline-block;flex:none;font:800 11px/1.18 "Microsoft YaHei",sans-serif;
+  color:#0b1932;background:var(--color);border-radius:4px;white-space:nowrap;
+  padding:1px 5px;text-shadow:none;box-shadow:inset 0 1px #ffffff60
+}
+#matchFrame #scoreboard .s18-aim{gap:.32em;line-height:1.18;white-space:nowrap}
+#matchFrame #scoreboard .s18-aim::before{display:none}
+#scoreboard .s18-ball{
+  flex:none;display:inline-block;width:.95em;height:.95em;border-radius:50%;
+  --base:linear-gradient(var(--ball),var(--ball));
+  background:radial-gradient(circle at 33% 25%,#fff9 4%,transparent 35%,#1114 68%,#0708208a),var(--base);
+  box-shadow:inset 0 0 0 .8px #ffffff94,0 1px 2px #0009;
+}
+#scoreboard .s18-ball.stripe{--base:linear-gradient(155deg,#fff 26%,var(--ball) 27% 73%,#fff 74%)}
+#scoreboard .s18-ball.colors{--base:conic-gradient(#fae053,#23bf72,#2376f8,#f67ab9,#fae053)}
+#scoreboard .s18-list,#scoreboard .s18-left,#scoreboard .s18-note{color:#f6faff;font-variant-numeric:tabular-nums}
+#scoreboard .s18-list{font:bold 1em/1.1 Arial,sans-serif;word-spacing:.07em}
+#scoreboard .s18-left{display:none}
+@container (max-width:140px){
+  #scoreboard .s18-list[data-length=long]{display:none}
+  #scoreboard .s18-list[data-length=long]+.s18-left{display:inline}
+}
+@container (max-width:102px){
+  #scoreboard .s18-list[data-length=medium]{display:none}
+  #scoreboard .s18-list[data-length=medium]+.s18-left{display:inline}
+  #scoreboard .s18-note{display:none}
+}
+@container (max-width:83px){
+  #scoreboard .s18-head{gap:3px}
+  #scoreboard .s18-turn:not([hidden]){font-size:10px;padding:1px 3px}
+  #scoreboard .s18-ball{display:none}
+}
+@container (max-width:62px){
+  #scoreboard .s18-list{display:none}
+  #scoreboard .s18-left{display:inline}
+  #matchFrame #scoreboard .s18-aim{font-size:10px;gap:.18em}
+}
+html[data-handheld] #scoreboard .s18-head strong{line-height:1.1}
+html[data-handheld] #scoreboard .s18-turn:not([hidden]){padding-block:0}
+html[data-handheld][data-compact] #matchFrame #scoreboard .player .score{padding-inline:2px}
+html[data-handheld][data-compact] #matchFrame #scoreboard .player:has(.s18-data) .portrait{max-width:22px}
+
+/* When both players have three-digit snooker scores, prefer their text over
+   a cropped avatar. Match the buttons' actual reserved widths on tiny phones. */
+html[data-handheld] #matchFrame #scoreline{container:scoreBar / inline-size}
+html[data-handheld] #matchFrame #scoreboard .player.s18-high .score{font-size:clamp(22px,calc(var(--strip)*.62),34px)}
+@container scoreBar (max-width:630px){
+  html[data-handheld] #matchFrame #scoreline #scoreboard{
+    width:calc(100% - 254px);left:calc(50% - 17px);gap:10px
+  }
+  html[data-handheld] #matchFrame #scoreline #scoreboard .player{padding-inline:2px 4px;gap:3px}
+  html[data-handheld] #matchFrame #scoreboard .player.s18-high .portrait{display:none}
+  html[data-handheld] #matchFrame #scoreboard #seriesStatus{font-size:10px;letter-spacing:0}
+}
+@container scoreBar (max-width:545px){
+  html[data-handheld] #matchFrame #scoreboard .player .portrait{display:none}
+  html[data-handheld] #matchFrame #scoreboard .player .score{font-size:20px}
+  html[data-handheld] #matchFrame #scoreboard .player.s18-high .score{font-size:18px}
+  html[data-handheld] #matchFrame #scoreboard .player .details{font-size:10px;gap:2px}
+  html[data-handheld] #matchFrame #scoreboard .player .details:before{display:none}
+}

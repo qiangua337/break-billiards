@@ -1,0 +1,20 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const assert = require('node:assert/strict')
+const qr = require('qrcode')
+const jsQR = require('jsqr')
+const sharp = require('sharp')
+;(async () => {
+  const file = path.join(process.argv[2],'test-qr.png')
+  const url = fs.readFileSync(path.join(process.argv[2],'test-url.txt'),'ascii')
+  assert.match(url,/^http:\/\/127\.0\.0\.1:\d+\/[a-zA-Z0-9_-]{22}\/BREAK-1\.8-Android\.apk$/)
+  const {data,info:{width,height}}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  const actual=jsQR(new Uint8ClampedArray(data),width,height)
+  assert.equal(actual?.data,url)
+  const ref=qr.create([{data:url,mode:'byte'}],{version:5,errorCorrectionLevel:'M',maskPattern:0})
+  const size=width/(ref.modules.size+8)
+  for(let y=0;y<37;y++)for(let x=0;x<37;x++){
+    const off=Math.floor((y+4.5)*size)*width+Math.floor((x+4.5)*size)
+    assert.equal(data[off*4]<100,!!ref.modules.get(y,x))
+  }
+})().catch(error=>{console.error(error);process.exitCode=1})
